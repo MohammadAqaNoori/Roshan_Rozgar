@@ -32,10 +32,14 @@ export default function WorkerReg({ onNavigate }) {
   /* ── Validation ──────────────────────────────────────────────────────── */
   const validatePhone = () => {
     const digits = phone.replace(/\D/g, '');
-    const sub = digits.startsWith('0') ? digits.slice(1) : digits;
     if (!digits) return t('Please enter your phone number.', 'لطفاً شماره تلفن خود را وارد کنید.');
-    if (sub.length < 9) return t('Phone number too short. Format: 07XX XXX XXX', 'شماره کوتاه است. فرمت: ۰۷XX XXX XXX');
-    if (sub.length > 9) return t('Phone number too long. 10 digits e.g. 0700 123456', 'شماره طولانی است. ۱۰ رقم مثل ۰۷۰۰ ۱۲۳۴۵۶');
+    // Get the subscriber portion (strip leading 0 if present)
+    // Valid inputs: 0700123456 (10 digits) or 700123456 (9 digits) or 7471173838 (10 — treat as 93+7 prefix? No.)
+    // Afghan subscriber numbers are 9 digits: 7XX XXX XXX
+    // User can type: 0700123456 (with 0) or 700123456 (without 0) — both valid
+    const sub = digits.startsWith('0') ? digits.slice(1) : digits;
+    if (sub.length < 9) return t('Phone number too short. Format: 0700 123456 or 700 123456', 'شماره کوتاه است. فرمت: ۰۷۰۰ ۱۲۳۴۵۶ یا ۷۰۰ ۱۲۳۴۵۶');
+    if (sub.length > 9) return t('Phone number too long. Use 9 digits e.g. 700 123456 or 10 digits e.g. 0700 123456', 'شماره طولانی است. مثلاً: ۷۰۰ ۱۲۳۴۵۶ یا ۰۷۰۰ ۱۲۳۴۵۶');
     return '';
   };
 
@@ -150,7 +154,7 @@ export default function WorkerReg({ onNavigate }) {
                       <input
                         id="wphone" type="tel" className="bigfield"
                         style={{ paddingInlineStart: 56 }}
-                        placeholder="700 123456"
+                        placeholder="700 123456  or  0700 123456"
                         value={phone} maxLength={10}
                         onChange={(e) => { setPhone(e.target.value.replace(/\D/g, '').slice(0, 10)); setPhoneError(''); }}
                         onKeyDown={(e) => e.key === 'Enter' && handlePhoneNext()}
@@ -169,7 +173,7 @@ export default function WorkerReg({ onNavigate }) {
                       </div>
                     )}
                     <p className="xs muted" style={{ marginTop: 8 }}>
-                      <Icon name="info" /> {t('Afghan format: 0700 123456 (10 digits)', 'فرمت افغانستان: ۰۷۰۰ ۱۲۳۴۵۶ (۱۰ رقم)')}
+                      <Icon name="info" /> {t('Type 9 digits: 700 123456 — or 10 digits with leading 0: 0700 123456', 'وارد کنید: ۷۰۰ ۱۲۳۴۵۶ (۹ رقم) یا ۰۷۰۰ ۱۲۳۴۵۶ (۱۰ رقم با صفر)')}
                     </p>
                   </div>
                 ) : (

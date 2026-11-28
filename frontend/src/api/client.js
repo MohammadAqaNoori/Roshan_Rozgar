@@ -36,11 +36,11 @@ export function clearToken() {
  */
 export function normalisePhone(raw) {
   const digits = String(raw).replace(/\D/g, '');
-  // Already has full country code e.g. 93700123456
+  // Already has full country code e.g. 93700123456 (11 digits)
   if (digits.startsWith('93') && digits.length >= 11) return '+' + digits;
-  // Afghan local format with leading zero e.g. 0700123456
+  // Afghan local format with leading zero e.g. 0700123456 (10 digits)
   if (digits.startsWith('0')) return '+93' + digits.slice(1);
-  // Raw 9 subscriber digits without any prefix e.g. 700123456
+  // 9 subscriber digits without leading zero e.g. 700123456
   return '+93' + digits;
 }
 

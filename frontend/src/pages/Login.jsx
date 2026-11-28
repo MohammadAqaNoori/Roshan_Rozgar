@@ -50,11 +50,11 @@ export default function Login({ onNavigate, onAdminDetected }) {
     // Afghan numbers: 0 + 9 digits = 10 total, or 9 digits without leading 0
     const subscriber = digits.startsWith('0') ? digits.slice(1) : digits;
     if (!digits || subscriber.length < 9) {
-      setPhoneError(t('Phone number too short. Use format: 07XX XXX XXX (10 digits)', 'شماره کوتاه است. فرمت: ۰۷XX XXX XXX (۱۰ رقم)'));
+      setPhoneError(t('Phone too short. Use 700 123456 (9 digits) or 0700 123456 (10 digits)', 'شماره کوتاه است. مثلاً: ۷۰۰ ۱۲۳۴۵۶ یا ۰۷۰۰ ۱۲۳۴۵۶'));
       return;
     }
     if (subscriber.length > 9) {
-      setPhoneError(t('Phone number too long. Afghan numbers are 10 digits (e.g. 0700 123456)', 'شماره طولانی است. ۱۰ رقم مثل ۰۷۰۰ ۱۲۳۴۵۶'));
+      setPhoneError(t('Phone too long. Use 700 123456 (9 digits) or 0700 123456 (10 digits)', 'شماره طولانی است. مثلاً: ۷۰۰ ۱۲۳۴۵۶ یا ۰۷۰۰ ۱۲۳۴۵۶'));
       return;
     }
     setPhoneError('');
@@ -146,7 +146,7 @@ export default function Login({ onNavigate, onAdminDetected }) {
                       type="tel"
                       className="bigfield"
                       style={{ paddingInlineStart: 56 }}
-                      placeholder="700 123456"
+                      placeholder="700 123456 or 0700 123456"
                       value={phone}
                       maxLength={10}
                       onChange={(e) => { setPhone(e.target.value.replace(/\D/g, '').slice(0, 10)); setPhoneError(''); }}
@@ -175,7 +175,7 @@ export default function Login({ onNavigate, onAdminDetected }) {
                   {/* Format hint */}
                   <p className="xs muted" style={{ marginTop: 8 }}>
                     <Icon name="info" />{' '}
-                    {t('Afghan format: 0700 123456 (10 digits starting with 0)', 'فرمت افغانستان: ۰۷۰۰ ۱۲۳۴۵۶ (۱۰ رقم با شروع ۰)')}
+                    {t('9 digits: 700 123456 — or 10 digits with 0: 0700 123456', 'وارد کنید: ۷۰۰ ۱۲۳۴۵۶ (۹ رقم) یا ۰۷۰۰ ۱۲۳۴۵۶ (۱۰ رقم با صفر)')}
                   </p>
 
                   {/* Demo hint when backend not running */}

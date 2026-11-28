@@ -23,10 +23,9 @@ export default function CustomerReg({ onNavigate }) {
   const validatePhone = () => {
     const digits = phone.replace(/\D/g, '');
     if (!digits) return t('Please enter your phone number.', 'لطفاً شماره تلفن خود را وارد کنید.');
-    // Strip leading 0 to get the subscriber number
-    const subscriber = digits.startsWith('0') ? digits.slice(1) : digits;
-    if (subscriber.length < 9) return t('Phone number too short. Format: 07XX XXX XXX (10 digits)', 'شماره کوتاه است. فرمت: ۰۷XX XXX XXX (۱۰ رقم)');
-    if (subscriber.length > 9) return t('Phone number too long. Afghan numbers are 10 digits (e.g. 0700 123456)', 'شماره طولانی است. ۱۰ رقم مثل ۰۷۰۰ ۱۲۳۴۵۶');
+    const sub = digits.startsWith('0') ? digits.slice(1) : digits;
+    if (sub.length < 9) return t('Phone too short. Use 700 123456 (9 digits) or 0700 123456 (10 digits)', 'شماره کوتاه است. مثلاً: ۷۰۰ ۱۲۳۴۵۶');
+    if (sub.length > 9) return t('Phone too long. Use 700 123456 (9 digits) or 0700 123456 (10 digits)', 'شماره طولانی است. مثلاً: ۷۰۰ ۱۲۳۴۵۶');
     return '';
   };
 
