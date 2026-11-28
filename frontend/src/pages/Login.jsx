@@ -98,7 +98,7 @@ export default function Login({ onNavigate, onAdminDetected }) {
   };
 
   const signupCustomer = () => { startCustomerSignup(); onNavigate('customerReg'); };
-  const signupWorker = () => { startWorkerSignup(); onNavigate('onboard', { fresh: true }); };
+  const signupWorker   = () => { startWorkerSignup();   onNavigate('workerReg');  };
 
   const goBack = () => {
     setStep('phone');
