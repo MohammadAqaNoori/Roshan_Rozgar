@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 import { Brand, LangToggle } from '../components/Shared';
 
 export default function Role({ onNavigate }) {
-  const { t, fa, setRole, startCustomerSignup, startWorkerSignup } = useApp();
+  const { t, fa, setRole, startCustomerSignup, startWorkerSignup, liveMode, apiSignup, showToast } = useApp();
 
   const goCustomer = () => {
     startCustomerSignup();
@@ -13,7 +13,9 @@ export default function Role({ onNavigate }) {
 
   const goWorker = () => {
     startWorkerSignup();
-    onNavigate('onboard', { fresh: true });
+    // Always go to customerReg-style phone collection first (workerReg step),
+    // then to onboard. We reuse the customerReg flow with role='worker'.
+    onNavigate('workerReg');
   };
 
   return (

@@ -23,8 +23,9 @@ import Review from './pages/Review';
 import WorkerDash from './pages/WorkerDash';
 import WorkerJobs from './pages/WorkerJobs';
 import Modal from './pages/Modal';
+import WorkerReg from './pages/WorkerReg';
 
-const BARE_VIEWS = ['home', 'role', 'login', 'customerReg', 'onboard'];
+const BARE_VIEWS = ['home', 'role', 'login', 'customerReg', 'workerReg', 'onboard'];
 const WORKER_V = ['wdash', 'wjob', 'wprofile'];
 
 function AppInner() {
@@ -75,6 +76,7 @@ function AppInner() {
       case 'role':       return <Role onNavigate={navigate} />;
       case 'login':      return <Login onNavigate={navigate} onAdminDetected={handleAdminPhoneDetected} />;
       case 'customerReg': return <CustomerReg onNavigate={navigate} />;
+      case 'workerReg':  return <WorkerReg onNavigate={navigate} />;
       case 'onboard':    return <Onboard onNavigate={navigate} />;
       case 'discover':   return <Discover onNavigate={navigate} />;
       case 'results':    return <Results onNavigate={navigate} />;

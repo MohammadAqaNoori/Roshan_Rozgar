@@ -64,13 +64,19 @@ const freshState = () => ({
   _loading: false,
 });
 
-// Load from localStorage
+// Load from localStorage — but always reset liveMode/backendReady (must recheck each load)
 const loadState = () => {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      if (p && p.workers) return { ...freshState(), ...p };
+      if (p && p.workers) return {
+        ...freshState(),
+        ...p,
+        liveMode: false,     // always false until checkBackend() confirms
+        backendReady: false, // always false until confirmed
+        user: p.user || null, // restore user session if token still valid
+      };
     }
   } catch (e) {}
   return freshState();
