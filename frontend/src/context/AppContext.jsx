@@ -172,18 +172,24 @@ export function AppProvider({ children }) {
     setLang: (lang) => update({ lang }),
     setRole: (role) => update({ role }),
 
-    // Start a fresh customer signup
+    // Start a fresh customer signup — preserve liveMode/backendReady/user
     startCustomerSignup: () => update((s) => ({
       ...freshState(),
       lang: s.lang,
       role: 'customer',
+      liveMode: s.liveMode,
+      backendReady: s.backendReady,
+      user: s.user,
     })),
 
-    // Start a fresh worker signup
+    // Start a fresh worker signup — preserve liveMode/backendReady/user
     startWorkerSignup: () => update((s) => ({
       ...freshState(),
       lang: s.lang,
       role: 'worker',
+      liveMode: s.liveMode,
+      backendReady: s.backendReady,
+      user: s.user,
       ob: { ...freshState().ob, step: 0, done: false },
     })),
 

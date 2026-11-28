@@ -1,21 +1,58 @@
+import { useState, useEffect } from 'react';
 import { Icon } from '../lib/icons';
 import { Avatar } from '../lib/avatar';
 import { useApp, afn } from '../context/AppContext';
 import { Stars, StatusPill, SpeakBtn } from '../components/Shared';
-import { catBy, CUSTOMER, skillFa, DAY_FA, HOURS_FA } from '../lib/data';
+import { catBy, skillFa, DAY_FA, HOURS_FA } from '../lib/data';
+import { getMyProfile } from '../api/workers';
 
 export default function Profile({ own, onNavigate }) {
-  const { t, fa, W, wname, catName, sel, selectWorker, role, ob, user, workers, logout, liveMode, loadWorkerProfile } = useApp();
-  
-  // For own profile:
-  //   - worker: show their own worker profile (matched by user.id or ob.name)
-  //   - customer: show logged-in customer info
-  // For other profiles: show the selected worker (sel)
+  const { t, fa, W, wname, catName, sel, role, ob, user, workers, logout, liveMode } = useApp();
+  const [liveWorker, setLiveWorker] = useState(null);
+  const [loadingProfile, setLoadingProfile] = useState(false);
+
+  // In live mode, load the actual worker profile from API for own profile
+  useEffect(() => {
+    if (!own || role !== 'worker' || !liveMode) return;
+    setLoadingProfile(true);
+    getMyProfile()
+      .then(profile => { if (profile) setLiveWorker(profile); })
+      .catch(() => {})
+      .finally(() => setLoadingProfile(false));
+  }, [own, role, liveMode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Build the worker object to display
   const getWorkerForOwnProfile = () => {
+    // Priority: live API profile > local workers array match > null
+    if (liveWorker) {
+      // Map API profile to frontend shape
+      return {
+        id: String(liveWorker.id),
+        name: liveWorker.user_name || user?.name || ob?.name || 'Worker',
+        nameFa: liveWorker.user_name || user?.name || ob?.name || 'کاریگر',
+        cat: liveWorker.trade || 'general',
+        exp: liveWorker.experience_years || 0,
+        area: (liveWorker.area_name || '').split(',')[0]?.trim() || '',
+        city: (liveWorker.area_name || '').split(',')[1]?.trim() || '',
+        km: 0,
+        rating: liveWorker.rating_avg || 0,
+        count: liveWorker.total_reviews || 0,
+        jobs: liveWorker.total_jobs || 0,
+        price: 300,
+        status: liveWorker.status || 'offline',
+        freeAt: '',
+        skills: liveWorker.skills ? liveWorker.skills.split(',').map(s => s.trim()) : [],
+        langs: '',
+        phone: liveWorker.user_phone || user?.phone || '',
+        since: String(new Date(liveWorker.created_at || Date.now()).getFullYear()),
+        days: liveWorker.days ? liveWorker.days.split(',').map(d => d.trim()) : [],
+        hours: liveWorker.hours || '',
+        reviews: [],
+      };
+    }
     if (role === 'worker') {
-      // Try to find by user id first (live mode), then by name (demo)
       if (user?.id) {
-        const byUserId = workers.find((w) => w.user_id === user.id || w._userId === user.id);
+        const byUserId = workers.find((w) => w.user_id === user.id);
         if (byUserId) return byUserId;
       }
       if (ob?.name) {
@@ -26,7 +63,48 @@ export default function Profile({ own, onNavigate }) {
     return null;
   };
 
-  const w = own ? (getWorkerForOwnProfile() || W('ahmad')) : (W(sel) || W('ahmad'));
+  // Loading state while fetching own profile
+  if (own && role === 'worker' && loadingProfile) {
+    return (
+      <main className="appmain">
+        <div className="wrap narrow stack" style={{ gap: 20, alignItems: 'center', paddingTop: 60 }}>
+          <div className="skel" style={{ width: 96, height: 96, borderRadius: 28 }} />
+          <div className="skel" style={{ width: '60%', height: 28, borderRadius: 10 }} />
+          <div className="skel" style={{ width: '40%', height: 18, borderRadius: 10 }} />
+        </div>
+      </main>
+    );
+  }
+
+  // Worker registered but hasn't completed onboarding/profile yet
+  const ownWorker = own && role === 'worker' ? getWorkerForOwnProfile() : null;
+  if (own && role === 'worker' && !ownWorker) {
+    return (
+      <main className="appmain">
+        <div className="wrap narrow">
+          <div className="card empty" style={{ marginTop: 40 }}>
+            <span className="tile"><Icon name="user" /></span>
+            <h3>{t('Profile not set up yet', 'پروفایل هنوز تنظیم نشده')}</h3>
+            <p className="muted">
+              {t('Complete your voice onboarding to build your profile.', 'برای ساخت پروفایل، ثبت‌نام صوتی را تکمیل کنید.')}
+            </p>
+            <div style={{ fontWeight: 700, fontSize: 18, color: 'var(--forest)', marginTop: 8 }}>
+              {user?.name || ob?.name || ''}
+            </div>
+            {user?.phone && <div className="small muted num">{user.phone}</div>}
+            <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={() => onNavigate('onboard')}>
+              <Icon name="mic" />{t('Set up my profile', 'تنظیم پروفایل من')}
+            </button>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  const w = own
+    ? (ownWorker || W('ahmad'))
+    : (W(sel) || W('ahmad'));
+
   const c = catBy(w.cat);
   const isFa = fa();
 
