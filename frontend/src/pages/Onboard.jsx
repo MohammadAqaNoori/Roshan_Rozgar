@@ -19,6 +19,8 @@ export default function Onboard({ onNavigate }) {
   const [typedName, setTypedName] = useState('');
   const [locating, setLocating]   = useState(false);
   const [locError, setLocError]   = useState('');
+  const [listening, setListening] = useState(false);
+  const [customSkill, setCustomSkill] = useState('');
 
   // ── Language helpers ────────────────────────────────────────────────────────
   const L  = ob.lang || 'en';           // current onboarding language
@@ -58,6 +60,54 @@ export default function Onboard({ onNavigate }) {
       if (d < minDist) { minDist = d; best = a; }
     }
     return { city: best.city, districtId: best.districtId, neighborhoodId: best.slug };
+  };
+
+  // ── Voice skill recording ─────────────────────────────────────────────────────
+  const startVoiceSkill = () => {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      alert(s('voice-not-supported'));
+      return;
+    }
+    
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    
+    recognition.lang = isFa ? 'fa-AF' : 'en-US';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    
+    recognition.onstart = () => {
+      setListening(true);
+    };
+    
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      setCustomSkill(transcript);
+      setListening(false);
+    };
+    
+    recognition.onerror = (event) => {
+      console.error('Speech recognition error:', event.error);
+      setListening(false);
+      if (event.error === 'no-speech') {
+        alert(s('no-speech-detected'));
+      } else if (event.error === 'not-allowed') {
+        alert(s('microphone-permission-denied'));
+      }
+    };
+    
+    recognition.onend = () => {
+      setListening(false);
+    };
+    
+    recognition.start();
+  };
+
+  const addCustomSkill = () => {
+    if (customSkill.trim()) {
+      obSkill(customSkill.trim());
+      setCustomSkill('');
+    }
   };
 
   const handleLocate = () => {
@@ -260,8 +310,8 @@ export default function Onboard({ onNavigate }) {
                 </button>
               ))}
             </div>
-            <div className="voice-big" style={{ marginTop: 14 }}>
-              <button className="mic-sm" aria-label={s('something-else')}>
+            <div className="voice-big" style={{ marginTop: 14, cursor: 'pointer' }} onClick={startVoiceSkill}>
+              <button className={`mic-sm${listening ? ' listening' : ''}`} aria-label={s('something-else')}>
                 <Icon name="mic" aria-hidden="true" />
               </button>
               <div>
@@ -269,6 +319,19 @@ export default function Onboard({ onNavigate }) {
                 <div className="small muted">{s('say-and-add')}</div>
               </div>
             </div>
+            
+            {/* Show transcript and add button */}
+            {customSkill && (
+              <div className="heard" style={{ marginTop: 10 }}>
+                <div className="row between">
+                  <span><b>{customSkill}</b></span>
+                  <button className="btn btn-primary btn-sm" onClick={addCustomSkill}>
+                    <Icon name="plus" aria-hidden="true" />
+                    {s('add')}
+                  </button>
+                </div>
+              </div>
+            )}
           </Question>
         );
       }
