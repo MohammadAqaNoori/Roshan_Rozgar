@@ -1,13 +1,13 @@
 /**
- * Helper functions for Afghanistan province data
+ * Helper functions for Afghanistan province data (Official Open Admin Data)
  */
-import { AFGHANISTAN_PROVINCES } from './afghanistanProvinces';
+import { AFGHANISTAN_PROVINCES } from './afghanistanProvincesOfficial';
 
 /**
  * Format area selection as a human-readable label
- * @param {Object} areaObj - { provinceId, districtId, areaId }
+ * @param {Object} areaObj - { provinceId, districtId }
  * @param {string} lang - 'en' | 'fa'
- * @returns {string} Formatted label like "Shahr-e-Naw, Kabul" or "شهر نو، کابل"
+ * @returns {string} Formatted label like "Kabul City, Kabul" or "شهر کابل، کابل"
  */
 export function formatAreaLabel(areaObj, lang = 'en') {
   if (!areaObj || !areaObj.provinceId) return '';
@@ -24,55 +24,44 @@ export function formatAreaLabel(areaObj, lang = 'en') {
   const district = province.districts.find((d) => d.id === areaObj.districtId);
   if (!district) return provinceName;
 
-  if (!areaObj.areaId) {
-    const districtName = lang === 'fa' ? district.name.prs : district.name.en;
-    return `${districtName}، ${provinceName}`;
-  }
-
-  const area = district.areas.find((a) => a.id === areaObj.areaId);
-  if (!area) {
-    const districtName = lang === 'fa' ? district.name.prs : district.name.en;
-    return `${districtName}، ${provinceName}`;
-  }
-
-  const areaName = lang === 'fa' ? area.name.prs : area.name.en;
-  return `${areaName}، ${provinceName}`;
+  const districtName = lang === 'fa' ? district.name.prs : district.name.en;
+  return `${districtName}، ${provinceName}`;
 }
 
 /**
  * Migrate old area format to new format
  * @param {string|Object} oldArea - old area string or object
- * @returns {Object|null} New area object { provinceId, districtId, areaId }
+ * @returns {Object|null} New area object { provinceId, districtId }
  */
 export function migrateOldArea(oldArea) {
   if (typeof oldArea !== 'string') return null;
 
   // Simple mapping for most common legacy areas
   const legacyMap = {
-    'Shahr-e-Naw': { provinceId: 'kabul', districtId: 'kabul-district-4', areaId: 'shahr-e-naw' },
-    'شهر نو': { provinceId: 'kabul', districtId: 'kabul-district-4', areaId: 'shahr-e-naw' },
-    'Herat': { provinceId: 'herat', districtId: 'herat-city', areaId: 'qala-e-naw' },
-    'Mazar-i-Sharif': { provinceId: 'mazar', districtId: 'mazar-city', areaId: 'shahre-mazar' },
-    'Kandahar': { provinceId: 'kandahar', districtId: 'kandahar-city', areaId: 'mirwais-mina' },
+    'Shahr-e-Naw': { provinceId: 'AF01', districtId: 'AF0101' },
+    'شهر نو': { provinceId: 'AF01', districtId: 'AF0101' },
+    'Herat': { provinceId: 'AF32', districtId: 'AF3201' },
+    'Mazar-i-Sharif': { provinceId: 'AF21', districtId: 'AF2101' },
+    'Kandahar': { provinceId: 'AF27', districtId: 'AF2701' },
   };
 
-  return legacyMap[oldArea] || { provinceId: 'kabul', districtId: 'kabul-district-4', areaId: 'shahr-e-naw' };
+  return legacyMap[oldArea] || { provinceId: 'AF01', districtId: 'AF0101' };
 }
 
 /**
  * Find nearest area based on GPS coordinates
  * @param {number} lat - Latitude
  * @param {number} lng - Longitude
- * @returns {Object} Area object { provinceId, districtId, areaId }
+ * @returns {Object} Area object { provinceId, districtId }
  */
 export function findNearestArea(lat, lng) {
-  // Approximate coordinates for major cities
+  // Approximate coordinates for major provincial capitals
   const LOCATION_MAP = [
-    { provinceId: 'kabul', districtId: 'kabul-district-4', areaId: 'shahr-e-naw', lat: 34.5260, lng: 69.1781 },
-    { provinceId: 'herat', districtId: 'herat-city', areaId: 'qala-e-naw', lat: 34.3482, lng: 62.2041 },
-    { provinceId: 'kandahar', districtId: 'kandahar-city', areaId: 'mirwais-mina', lat: 31.6289, lng: 65.7372 },
-    { provinceId: 'mazar', districtId: 'mazar-city', areaId: 'shahre-mazar', lat: 36.7069, lng: 67.1100 },
-    { provinceId: 'nangarhar', districtId: 'jalalabad', areaId: 'nahia-1', lat: 34.4415, lng: 70.4361 },
+    { provinceId: 'AF01', districtId: 'AF0101', lat: 34.555, lng: 69.335 }, // Kabul
+    { provinceId: 'AF32', districtId: 'AF3201', lat: 34.197, lng: 62.131 }, // Herat
+    { provinceId: 'AF27', districtId: 'AF2701', lat: 31.045, lng: 65.71 },  // Kandahar
+    { provinceId: 'AF21', districtId: 'AF2101', lat: 36.67, lng: 67.078 },  // Balkh/Mazar
+    { provinceId: 'AF06', districtId: 'AF0601', lat: 34.274, lng: 70.476 }, // Nangarhar/Jalalabad
   ];
 
   let best = LOCATION_MAP[0];
@@ -89,6 +78,5 @@ export function findNearestArea(lat, lng) {
   return {
     provinceId: best.provinceId,
     districtId: best.districtId,
-    areaId: best.areaId,
   };
 }

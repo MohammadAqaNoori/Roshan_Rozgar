@@ -10,7 +10,7 @@
 import { useState, useMemo } from 'react';
 import { Icon } from '../lib/icons';
 import { tr, toPersiDigits } from '../lib/i18n';
-import { AFGHANISTAN_PROVINCES } from '../lib/afghanistanProvinces';
+import { AFGHANISTAN_PROVINCES } from '../lib/afghanistanProvincesOfficial';
 
 export function AreaPicker({ lang, value, onChange }) {
   const isFa = lang === 'fa';
@@ -26,9 +26,7 @@ export function AreaPicker({ lang, value, onChange }) {
   });
 
   const [activeDistrict, setActiveDistrict] = useState(() => {
-    if (value?.provinceId && value?.districtId && activeProvince) {
-      return activeProvince.districts.find((d) => d.id === value.districtId) ?? null;
-    }
+    // Start at province level - no auto-drill-down
     return null;
   });
 
@@ -39,10 +37,9 @@ export function AreaPicker({ lang, value, onChange }) {
   const districtName = (d) => isFa ? d.name.prs : d.name.en;
   const areaName     = (a) => isFa ? a.name.prs : a.name.en;
 
-  const isSelectedArea = (provinceId, districtId, areaId) =>
+  const isSelectedArea = (provinceId, districtId) =>
     value?.provinceId === provinceId &&
-    value?.districtId === districtId &&
-    value?.areaId === areaId;
+    value?.districtId === districtId;
 
   // ── search filter ──────────────────────────────────────────────────────────
   const q = query.trim().toLowerCase();
@@ -60,32 +57,22 @@ export function AreaPicker({ lang, value, onChange }) {
   // ── select handlers ────────────────────────────────────────────────────────
   const pickProvince = (province) => {
     setActiveProvince(province);
-    setActiveDistrict(null);
     setQuery('');
   };
 
   const pickDistrict = (district) => {
-    setActiveDistrict(district);
-  };
-
-  const pickArea = (area) => {
-    if (activeProvince && activeDistrict) {
+    // District is the final selection - no areas yet
+    if (activeProvince) {
       onChange({
         provinceId: activeProvince.id,
-        districtId: activeDistrict.id,
-        areaId: area.id,
+        districtId: district.id,
       });
     }
   };
 
   const goBackToProvinces = () => {
     setActiveProvince(null);
-    setActiveDistrict(null);
     setQuery('');
-  };
-
-  const goBackToDistricts = () => {
-    setActiveDistrict(null);
   };
 
   // ── render ─────────────────────────────────────────────────────────────────
@@ -155,7 +142,7 @@ export function AreaPicker({ lang, value, onChange }) {
       )}
 
       {/* ── Step 2: District selection ─────────────────────────────────────── */}
-      {activeProvince && !activeDistrict && (
+      {activeProvince && (
         <div style={{ marginTop: 18 }}>
           <button
             className="btn btn-outline btn-sm"
@@ -175,55 +162,15 @@ export function AreaPicker({ lang, value, onChange }) {
 
           <div className="area-grid">
             {activeProvince.districts.map((district) => {
-              const isDistrictSel = value?.districtId === district.id;
+              const sel = isSelectedArea(activeProvince.id, district.id);
               return (
                 <button
                   key={district.id}
-                  className={`area-card${isDistrictSel ? ' area-card-sel' : ''}`}
-                  aria-pressed={isDistrictSel}
+                  className={`area-card${sel ? ' area-card-sel' : ''}`}
+                  aria-pressed={sel}
                   onClick={() => pickDistrict(district)}
                 >
                   <span className="area-card-name">{districtName(district)}</span>
-                  <span className="area-card-sub">
-                    {num(district.areas.length)} {s('areas')}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* ── Step 3: Area selection ─────────────────────────────────────────── */}
-      {activeProvince && activeDistrict && (
-        <div style={{ marginTop: 18 }}>
-          <button
-            className="btn btn-outline btn-sm"
-            style={{ marginBottom: 14 }}
-            onClick={goBackToDistricts}
-          >
-            <Icon name="arrowL" className="flip" aria-hidden="true" />
-            {districtName(activeDistrict)} — {s('back-to-districts')}
-          </button>
-
-          <p className="eyebrow" style={{ marginBottom: 10 }}>
-            {provinceName(activeProvince)} › {districtName(activeDistrict)}
-          </p>
-          <p className="xs muted" style={{ marginBottom: 12 }}>
-            {s('select-area')}
-          </p>
-
-          <div className="area-grid">
-            {activeDistrict.areas.map((area) => {
-              const sel = isSelectedArea(activeProvince.id, activeDistrict.id, area.id);
-              return (
-                <button
-                  key={area.id}
-                  className={`area-card${sel ? ' area-card-sel' : ''}`}
-                  aria-pressed={sel}
-                  onClick={() => pickArea(area)}
-                >
-                  <span className="area-card-name">{areaName(area)}</span>
                 </button>
               );
             })}

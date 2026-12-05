@@ -148,7 +148,7 @@ export default function Onboard({ onNavigate }) {
       case 1: return ob.nameState === 'confirmed' && ob.name.trim().length > 1;
       case 2: return !!ob.profession;
       case 3: return ob.skills.length > 0;
-      case 4: return !!(areaObj && areaObj.provinceId && areaObj.districtId && areaObj.areaId);
+      case 4: return !!(areaObj && areaObj.provinceId && areaObj.districtId);
       case 5: return !!ob.exp;
       case 6: return true;
       case 7: return ob.days.length > 0;
