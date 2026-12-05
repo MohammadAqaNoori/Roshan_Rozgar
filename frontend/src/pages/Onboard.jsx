@@ -7,7 +7,7 @@ import { AreaPicker } from '../components/AreaPicker';
 import { OB_STEPS, CATS, SKILLS } from '../lib/data';
 import { ExperienceGauge } from '../lib/ExperienceGauge';
 import { tr, toPersiDigits } from '../lib/i18n';
-import { formatAreaLabel, migrateOldArea } from '../lib/kabulDistricts';
+import { formatAreaLabel, migrateOldArea, findNearestArea } from '../lib/afghanProvinceHelpers';
 
 export default function Onboard({ onNavigate }) {
   const {
@@ -148,7 +148,7 @@ export default function Onboard({ onNavigate }) {
       case 1: return ob.nameState === 'confirmed' && ob.name.trim().length > 1;
       case 2: return !!ob.profession;
       case 3: return ob.skills.length > 0;
-      case 4: return !!(areaObj && (areaObj.neighborhoodId || areaObj.otherArea));
+      case 4: return !!(areaObj && areaObj.provinceId && areaObj.districtId && areaObj.areaId);
       case 5: return !!ob.exp;
       case 6: return true;
       case 7: return ob.days.length > 0;

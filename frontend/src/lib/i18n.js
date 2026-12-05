@@ -55,6 +55,15 @@ export const TR = {
     'or-pick-below':       'Or pick manually below',
     'location-denied':     'Location permission denied. Please pick an area below.',
     'location-unsupported':'Geolocation not supported by your browser.',
+    'search-province':     'Search provinces…',
+    'select-province':     'Select your province',
+    'all-34-provinces':    'All 34 provinces of Afghanistan',
+    'districts':           'districts',
+    'select-district':     'Select your district',
+    'select-area':         'Select your area',
+    'areas':               'areas',
+    'back-to-provinces':   'Back to provinces',
+    'back-to-districts':   'Back to districts',
 
     // ── Step 5: Experience ───────────────────────────────────────────────────
     'how-many-years':      'How many years of experience?',
@@ -156,6 +165,15 @@ export const TR = {
     'or-pick-below':       'یا از زیر انتخاب کنید',
     'location-denied':     'اجازه موقعیت‌یابی داده نشد. لطفاً منطقه را از زیر انتخاب کنید.',
     'location-unsupported':'مرورگر شما موقعیت‌یابی را پشتیبانی نمی‌کند.',
+    'search-province':     'ولایت را جستجو کنید…',
+    'select-province':     'ولایت خود را انتخاب کنید',
+    'all-34-provinces':    'همه ۳۴ ولایت افغانستان',
+    'districts':           'ولسوالی',
+    'select-district':     'ولسوالی خود را انتخاب کنید',
+    'select-area':         'منطقه خود را انتخاب کنید',
+    'areas':               'منطقه',
+    'back-to-provinces':   'بازگشت به ولایت‌ها',
+    'back-to-districts':   'بازگشت به ولسوالی‌ها',
 
     // ── Step 5: Experience ───────────────────────────────────────────────────
     'how-many-years':      'چند سال تجربه دارید؟',
