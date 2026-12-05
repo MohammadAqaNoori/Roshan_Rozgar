@@ -187,7 +187,7 @@ export default function Onboard({ onNavigate }) {
             <Question hintStr={s('choose-lang-hint')}>
               <div className="choice-grid">
                 <button
-                  className="choice"
+                  className={`choice${ob.lang === 'fa' ? ' pressed' : ''}`}
                   aria-pressed={ob.lang === 'fa'}
                   onClick={() => obLang('fa')}
                 >
@@ -196,7 +196,7 @@ export default function Onboard({ onNavigate }) {
                   <b className="xs muted" style={{ fontWeight: 600 }}>Dari</b>
                 </button>
                 <button
-                  className="choice"
+                  className={`choice${ob.lang === 'en' ? ' pressed' : ''}`}
                   aria-pressed={ob.lang === 'en'}
                   onClick={() => obLang('en')}
                 >
@@ -299,7 +299,7 @@ export default function Onboard({ onNavigate }) {
               {list.map(([en, fa, i]) => (
                 <button
                   key={en}
-                  className="choice wide"
+                  className={`choice wide${ob.skills.includes(en) ? ' pressed' : ''}`}
                   aria-pressed={ob.skills.includes(en)}
                   onClick={() => obSkill(en)}
                 >
@@ -494,7 +494,7 @@ export default function Onboard({ onNavigate }) {
               {HOURS.map(({ val, tKey, icon }) => (
                 <button
                   key={val}
-                  className="choice wide"
+                  className={`choice wide${ob.hours === val ? ' pressed' : ''}`}
                   aria-pressed={ob.hours === val}
                   onClick={() => obHours(val)}
                 >
