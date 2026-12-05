@@ -23,7 +23,7 @@ const freshState = () => ({
   workers: seedWorkers(),
   ob: {
     step: 0,
-    lang: 'fa',
+    lang: '',
     name: '',
     nameState: 'idle',
     profession: '',

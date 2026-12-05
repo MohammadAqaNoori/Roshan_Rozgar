@@ -74,7 +74,7 @@ export default function Home({ onNavigate }) {
           }} />
           {/* Text content on top */}
           <div className="wrap" style={{ position: 'relative', zIndex: 1, paddingBlock: '72px 80px', color: '#fff' }}>
-            <span className="eyebrow" style={{ color: 'rgba(255,255,255,0.85)' }}>{t('Kabul · Herat', 'کابل · هرات')}</span>
+            <span className="eyebrow" style={{ color: 'rgba(255,255,255,0.85)' }}>{t('Afghanistan-wide', 'سراسر افغانستان')}</span>
             <h1 style={{ marginTop: 14, color: '#fff', fontSize: 'clamp(32px,5vw,56px)', maxWidth: 640 }}>
               {fa() ? (
                 <>هر کار، یک <em style={{ color: '#F4B942', fontStyle: 'normal', textDecoration: 'none' }}>کاریگر ماهر</em>، نزدیک شما.</>
@@ -322,14 +322,14 @@ export default function Home({ onNavigate }) {
               <Brand onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
               <p style={{ fontSize: 15 }}>
                 {t(
-                  'Connecting skills to opportunities across Kabul and Herat.',
-                  'مهارت‌ها را به فرصت‌ها در سراسر کابل و هرات وصل می‌کنیم.'
+                  'Connecting skills to opportunities across Afghanistan.',
+                  'مهارت‌ها را به فرصت‌ها در سراسر افغانستان وصل می‌کنیم.'
                 )}
               </p>
               <p className="xs" style={{ opacity: 0.75 }}>
                 {t(
-                  'Built for the CUI Tech Fest AI Web Forge hackathon. All people, reviews and prices in this prototype are sample data.',
-                  'این یک نمونه اولیه است. تمام نام‌ها، نظرات و قیمت‌ها نمونه‌ای هستند.'
+                  'Developed by Algoryum team. All people, reviews and prices in this prototype are sample data.',
+                  'توسعه یافته توسط تیم الگوریوم. تمام نام‌ها، نظرات و قیمت‌ها نمونه‌ای هستند.'
                 )}
               </p>
             </div>
@@ -349,9 +349,9 @@ export default function Home({ onNavigate }) {
             {/* Contact */}
             <div>
               <h4>{t('Contact', 'تماس')}</h4>
-              <span style={{ display: 'block', paddingBlock: 4 }}>help@karigar.af</span>
-              <span style={{ display: 'block', paddingBlock: 4 }} className="num">+93 700 123 456 ({t('sample', 'نمونه')})</span>
-              <span style={{ display: 'block', paddingBlock: 4 }}>{t('Kabul, Afghanistan', 'کابل، افغانستان')}</span>
+              <span style={{ display: 'block', paddingBlock: 4 }}>algoryum.ai@gmail.com</span>
+              <span style={{ display: 'block', paddingBlock: 4 }} className="num">+93 708 824 113</span>
+              <span style={{ display: 'block', paddingBlock: 4 }}>{t('Afghanistan', 'افغانستان')}</span>
             </div>
           </div>
         </div>

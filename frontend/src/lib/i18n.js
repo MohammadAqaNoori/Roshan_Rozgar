@@ -41,6 +41,10 @@ export const TR = {
     'tap-all-apply':       'Tap all that apply.',
     'something-else':      'Something else?',
     'say-and-add':         'Say it and we\'ll add it.',
+    'add':                 'Add',
+    'voice-not-supported': 'Voice recognition is not supported in your browser.',
+    'no-speech-detected':  'No speech detected. Please try again.',
+    'microphone-permission-denied': 'Microphone permission denied. Please enable it in your browser settings.',
 
     // ── Step 4: Area ─────────────────────────────────────────────────────────
     'where-work':          'Where do you work?',
@@ -51,6 +55,15 @@ export const TR = {
     'or-pick-below':       'Or pick manually below',
     'location-denied':     'Location permission denied. Please pick an area below.',
     'location-unsupported':'Geolocation not supported by your browser.',
+    'search-province':     'Search provinces…',
+    'select-province':     'Select your province',
+    'all-34-provinces':    'All 34 provinces of Afghanistan',
+    'districts':           'districts',
+    'select-district':     'Select your district',
+    'select-area':         'Select your area',
+    'areas':               'areas',
+    'back-to-provinces':   'Back to provinces',
+    'back-to-districts':   'Back to districts',
 
     // ── Step 5: Experience ───────────────────────────────────────────────────
     'how-many-years':      'How many years of experience?',
@@ -138,6 +151,10 @@ export const TR = {
     'tap-all-apply':       'همه موارد مناسب را انتخاب کنید.',
     'something-else':      'چیز دیگری هم هست؟',
     'say-and-add':         'بگویید، ما اضافه می‌کنیم.',
+    'add':                 'اضافه کنید',
+    'voice-not-supported': 'مرورگر شما از تشخیص صوتی پشتیبانی نمی‌کند.',
+    'no-speech-detected':  'صدایی تشخیص داده نشد. لطفاً دوباره تلاش کنید.',
+    'microphone-permission-denied': 'اجازه میکروفون داده نشد. لطفاً در تنظیمات مرورگر فعال کنید.',
 
     // ── Step 4: Area ─────────────────────────────────────────────────────────
     'where-work':          'کجا کار می‌کنید؟',
@@ -148,6 +165,15 @@ export const TR = {
     'or-pick-below':       'یا از زیر انتخاب کنید',
     'location-denied':     'اجازه موقعیت‌یابی داده نشد. لطفاً منطقه را از زیر انتخاب کنید.',
     'location-unsupported':'مرورگر شما موقعیت‌یابی را پشتیبانی نمی‌کند.',
+    'search-province':     'ولایت را جستجو کنید…',
+    'select-province':     'ولایت خود را انتخاب کنید',
+    'all-34-provinces':    'همه ۳۴ ولایت افغانستان',
+    'districts':           'ولسوالی',
+    'select-district':     'ولسوالی خود را انتخاب کنید',
+    'select-area':         'منطقه خود را انتخاب کنید',
+    'areas':               'منطقه',
+    'back-to-provinces':   'بازگشت به ولایت‌ها',
+    'back-to-districts':   'بازگشت به ولسوالی‌ها',
 
     // ── Step 5: Experience ───────────────────────────────────────────────────
     'how-many-years':      'چند سال تجربه دارید؟',

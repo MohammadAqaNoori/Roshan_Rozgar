@@ -186,7 +186,7 @@ export default function Request({ onNavigate }) {
                   ].map(([en, fa, icon]) => (
                     <button
                       key={en}
-                      className="choice wide"
+                      className={`choice wide${req.time === en ? ' pressed' : ''}`}
                       style={{ minHeight: 64, padding: 10 }}
                       aria-pressed={req.time === en}
                       onClick={() => reqSet({ time: en })}
