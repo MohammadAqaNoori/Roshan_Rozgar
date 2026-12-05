@@ -370,7 +370,7 @@ export default function Onboard({ onNavigate }) {
               {EXP_CARDS.map(({ v, numKey, labelKey, level }) => (
                 <button
                   key={v}
-                  className="yr"
+                  className={`yr${ob.exp === v ? ' pressed' : ''}`}
                   aria-pressed={ob.exp === v}
                   aria-label={s(labelKey)}
                   onClick={() => obExp(v)}
