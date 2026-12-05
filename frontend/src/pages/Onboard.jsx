@@ -39,29 +39,6 @@ export default function Onboard({ onNavigate }) {
   // Human-readable label for the selected area
   const areaLabel = areaObj ? formatAreaLabel(areaObj, L) : '';
 
-  // ── GPS area finder ─────────────────────────────────────────────────────────
-  // Returns new area object shape { city, districtId, neighborhoodId }
-  const findNearestArea = (lat, lng) => {
-    // Coordinates mapped to new neighborhood slugs
-    const AREA_COORDS = [
-      { slug: 'shahr-e-naw',     city: 'kabul', districtId: 4,  lat: 34.5260, lng: 69.1781 },
-      { slug: 'karte-seh',       city: 'kabul', districtId: 6,  lat: 34.5100, lng: 69.1700 },
-      { slug: 'macroyan',        city: 'kabul', districtId: 9,  lat: 34.5200, lng: 69.2050 },
-      { slug: 'wazir-akbar-khan',city: 'kabul', districtId: 10, lat: 34.5280, lng: 69.1950 },
-      { slug: 'khair-khana',     city: 'kabul', districtId: 11, lat: 34.5450, lng: 69.1650 },
-      { slug: 'pul-e-charkhi',   city: 'kabul', districtId: 19, lat: 34.5500, lng: 69.2300 },
-      { slug: 'herat-city',      city: 'herat',    districtId: null, lat: 34.3482, lng: 62.2041 },
-      { slug: 'mazar-city',      city: 'mazar',    districtId: null, lat: 36.7069, lng: 67.1100 },
-      { slug: 'kandahar-city',   city: 'kandahar', districtId: null, lat: 31.6289, lng: 65.7372 },
-    ];
-    let best = AREA_COORDS[0], minDist = Infinity;
-    for (const a of AREA_COORDS) {
-      const d = Math.sqrt((lat - a.lat) ** 2 + (lng - a.lng) ** 2);
-      if (d < minDist) { minDist = d; best = a; }
-    }
-    return { city: best.city, districtId: best.districtId, neighborhoodId: best.slug };
-  };
-
   // ── Voice skill recording ─────────────────────────────────────────────────────
   const startVoiceSkill = () => {
     if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
