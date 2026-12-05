@@ -275,8 +275,9 @@ footer.foot a{color:#DCEFE7;text-decoration:none;display:block;padding-block:4px
 .ob-foot .btn-primary{flex:1}
 .yrs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
 @media (min-width:560px){.yrs{grid-template-columns:repeat(4,1fr)}}
-.yr{border:2px solid var(--line);border-radius:20px;background:var(--surface);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:110px;justify-content:center;cursor:pointer;transition:border-color .15s,background .15s}
+.yr{border:2px solid var(--line);border-radius:20px;background:var(--surface);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:110px;justify-content:center;cursor:pointer;transition:border-color .15s,background .15s;position:relative}
 .yr.pressed{border-color:var(--emerald);border-width:3px;background:var(--mint)}
+.yr.pressed::after{content:'✓';position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--emerald);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700;box-shadow:0 2px 8px rgba(0,100,0,.2);animation:checkBounce .3s cubic-bezier(.2,1.6,.4,1)}
 .yr-icon{display:flex;align-items:center;justify-content:center;height:38px;color:var(--forest)}
 .yr-icon .ico{width:34px;height:34px}
 .yr b{font-size:20px;color:var(--forest)}
