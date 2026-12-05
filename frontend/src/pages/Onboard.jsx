@@ -278,7 +278,7 @@ export default function Onboard({ onNavigate }) {
               {CATS.map((c) => (
                 <button
                   key={c.id}
-                  className="choice"
+                  className={`choice${ob.profession === c.id ? ' pressed' : ''}`}
                   aria-pressed={ob.profession === c.id}
                   onClick={() => obProf(c.id)}
                 >

@@ -246,12 +246,13 @@ footer.foot a{color:#DCEFE7;text-decoration:none;display:block;padding-block:4px
 [dir=rtl] .ob-q .en-line{display:none}
 .choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
 @media (min-width:560px){.choice-grid.three{grid-template-columns:repeat(3,1fr)}}
-.choice{border:2px solid var(--line);background:var(--surface);border-radius:20px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:132px;justify-content:center;position:relative;transition:border-color .12s,background .12s;cursor:pointer}
-.choice:hover{border-color:var(--emerald)}
-.choice.pressed{border-color:var(--emerald);background:var(--mint)}
-.choice.pressed::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:24px;height:24px;border-radius:99px;background:var(--emerald) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
-.choice .tile{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--mint);color:var(--emerald)}
-.choice.pressed .tile{background:var(--emerald);color:#fff}
+.choice{border:2px solid var(--line);background:var(--surface);border-radius:20px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:132px;justify-content:center;position:relative;transition:all .2s ease;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.choice:hover{border-color:var(--emerald);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,100,0,.12)}
+.choice.pressed{border-color:var(--emerald);border-width:3px;background:var(--mint);box-shadow:0 4px 16px rgba(0,100,0,.18);transform:scale(1.02)}
+.choice.pressed::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:28px;height:28px;border-radius:99px;background:var(--emerald) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 8px rgba(0,100,0,.3);animation:checkPop .3s cubic-bezier(.2,1.5,.4,1)}
+@keyframes checkPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.choice .tile{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--mint);color:var(--emerald);transition:all .2s ease}
+.choice.pressed .tile{background:var(--emerald);color:#fff;transform:scale(1.05)}
 .choice .tile .ico{width:28px;height:28px}
 .choice b{font-size:16px;color:var(--forest)}
 .choice .u{font-family:var(--f-ur);font-size:17px;line-height:1.7;color:var(--ink)}
