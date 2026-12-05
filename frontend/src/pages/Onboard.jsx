@@ -7,7 +7,7 @@ import { AreaPicker } from '../components/AreaPicker';
 import { OB_STEPS, CATS, SKILLS } from '../lib/data';
 import { ExperienceGauge } from '../lib/ExperienceGauge';
 import { tr, toPersiDigits } from '../lib/i18n';
-import { formatAreaLabel, migrateOldArea } from '../lib/kabulDistricts';
+import { formatAreaLabel, migrateOldArea, findNearestArea } from '../lib/afghanProvinceHelpers';
 
 export default function Onboard({ onNavigate }) {
   const {
@@ -20,6 +20,8 @@ export default function Onboard({ onNavigate }) {
   const [typedName, setTypedName] = useState('');
   const [locating, setLocating]   = useState(false);
   const [locError, setLocError]   = useState('');
+  const [listening, setListening] = useState(false);
+  const [customSkill, setCustomSkill] = useState('');
 
   // ── Language helpers ────────────────────────────────────────────────────────
   const L  = ob.lang || 'en';           // current onboarding language
@@ -38,27 +40,52 @@ export default function Onboard({ onNavigate }) {
   // Human-readable label for the selected area
   const areaLabel = areaObj ? formatAreaLabel(areaObj, L) : '';
 
-  // ── GPS area finder ─────────────────────────────────────────────────────────
-  // Returns new area object shape { city, districtId, neighborhoodId }
-  const findNearestArea = (lat, lng) => {
-    // Coordinates mapped to new neighborhood slugs
-    const AREA_COORDS = [
-      { slug: 'shahr-e-naw',     city: 'kabul', districtId: 4,  lat: 34.5260, lng: 69.1781 },
-      { slug: 'karte-seh',       city: 'kabul', districtId: 6,  lat: 34.5100, lng: 69.1700 },
-      { slug: 'macroyan',        city: 'kabul', districtId: 9,  lat: 34.5200, lng: 69.2050 },
-      { slug: 'wazir-akbar-khan',city: 'kabul', districtId: 10, lat: 34.5280, lng: 69.1950 },
-      { slug: 'khair-khana',     city: 'kabul', districtId: 11, lat: 34.5450, lng: 69.1650 },
-      { slug: 'pul-e-charkhi',   city: 'kabul', districtId: 19, lat: 34.5500, lng: 69.2300 },
-      { slug: 'herat-city',      city: 'herat',    districtId: null, lat: 34.3482, lng: 62.2041 },
-      { slug: 'mazar-city',      city: 'mazar',    districtId: null, lat: 36.7069, lng: 67.1100 },
-      { slug: 'kandahar-city',   city: 'kandahar', districtId: null, lat: 31.6289, lng: 65.7372 },
-    ];
-    let best = AREA_COORDS[0], minDist = Infinity;
-    for (const a of AREA_COORDS) {
-      const d = Math.sqrt((lat - a.lat) ** 2 + (lng - a.lng) ** 2);
-      if (d < minDist) { minDist = d; best = a; }
+  // ── Voice skill recording ─────────────────────────────────────────────────────
+  const startVoiceSkill = () => {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      alert(s('voice-not-supported'));
+      return;
     }
-    return { city: best.city, districtId: best.districtId, neighborhoodId: best.slug };
+    
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    
+    recognition.lang = isFa ? 'fa-AF' : 'en-US';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    
+    recognition.onstart = () => {
+      setListening(true);
+    };
+    
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      setCustomSkill(transcript);
+      setListening(false);
+    };
+    
+    recognition.onerror = (event) => {
+      console.error('Speech recognition error:', event.error);
+      setListening(false);
+      if (event.error === 'no-speech') {
+        alert(s('no-speech-detected'));
+      } else if (event.error === 'not-allowed') {
+        alert(s('microphone-permission-denied'));
+      }
+    };
+    
+    recognition.onend = () => {
+      setListening(false);
+    };
+    
+    recognition.start();
+  };
+
+  const addCustomSkill = () => {
+    if (customSkill.trim()) {
+      obSkill(customSkill.trim());
+      setCustomSkill('');
+    }
   };
 
   const handleLocate = () => {
@@ -99,7 +126,7 @@ export default function Onboard({ onNavigate }) {
       case 1: return ob.nameState === 'confirmed' && ob.name.trim().length > 1;
       case 2: return !!ob.profession;
       case 3: return ob.skills.length > 0;
-      case 4: return !!(areaObj && (areaObj.neighborhoodId || areaObj.otherArea));
+      case 4: return !!(areaObj && areaObj.provinceId && areaObj.districtId);
       case 5: return !!ob.exp;
       case 6: return true;
       case 7: return ob.days.length > 0;
@@ -138,7 +165,7 @@ export default function Onboard({ onNavigate }) {
             <Question hintStr={s('choose-lang-hint')}>
               <div className="choice-grid">
                 <button
-                  className="choice"
+                  className={`choice${ob.lang === 'fa' ? ' pressed' : ''}`}
                   aria-pressed={ob.lang === 'fa'}
                   onClick={() => obLang('fa')}
                 >
@@ -147,7 +174,7 @@ export default function Onboard({ onNavigate }) {
                   <b className="xs muted" style={{ fontWeight: 600 }}>Dari</b>
                 </button>
                 <button
-                  className="choice"
+                  className={`choice${ob.lang === 'en' ? ' pressed' : ''}`}
                   aria-pressed={ob.lang === 'en'}
                   onClick={() => obLang('en')}
                 >
@@ -229,7 +256,7 @@ export default function Onboard({ onNavigate }) {
               {CATS.map((c) => (
                 <button
                   key={c.id}
-                  className="choice"
+                  className={`choice${ob.profession === c.id ? ' pressed' : ''}`}
                   aria-pressed={ob.profession === c.id}
                   onClick={() => obProf(c.id)}
                 >
@@ -250,7 +277,7 @@ export default function Onboard({ onNavigate }) {
               {list.map(([en, fa, i]) => (
                 <button
                   key={en}
-                  className="choice wide"
+                  className={`choice wide${ob.skills.includes(en) ? ' pressed' : ''}`}
                   aria-pressed={ob.skills.includes(en)}
                   onClick={() => obSkill(en)}
                 >
@@ -261,8 +288,8 @@ export default function Onboard({ onNavigate }) {
                 </button>
               ))}
             </div>
-            <div className="voice-big" style={{ marginTop: 14 }}>
-              <button className="mic-sm" aria-label={s('something-else')}>
+            <div className="voice-big" style={{ marginTop: 14, cursor: 'pointer' }} onClick={startVoiceSkill}>
+              <button className={`mic-sm${listening ? ' listening' : ''}`} aria-label={s('something-else')}>
                 <Icon name="mic" aria-hidden="true" />
               </button>
               <div>
@@ -270,6 +297,19 @@ export default function Onboard({ onNavigate }) {
                 <div className="small muted">{s('say-and-add')}</div>
               </div>
             </div>
+            
+            {/* Show transcript and add button */}
+            {customSkill && (
+              <div className="heard" style={{ marginTop: 10 }}>
+                <div className="row between">
+                  <span><b>{customSkill}</b></span>
+                  <button className="btn btn-primary btn-sm" onClick={addCustomSkill}>
+                    <Icon name="plus" aria-hidden="true" />
+                    {s('add')}
+                  </button>
+                </div>
+              </div>
+            )}
           </Question>
         );
       }
@@ -432,7 +472,7 @@ export default function Onboard({ onNavigate }) {
               {HOURS.map(({ val, tKey, icon }) => (
                 <button
                   key={val}
-                  className="choice wide"
+                  className={`choice wide${ob.hours === val ? ' pressed' : ''}`}
                   aria-pressed={ob.hours === val}
                   onClick={() => obHours(val)}
                 >
