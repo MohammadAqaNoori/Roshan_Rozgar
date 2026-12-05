@@ -33,13 +33,8 @@ export default function WorkerReg({ onNavigate }) {
   const validatePhone = () => {
     const digits = phone.replace(/\D/g, '');
     if (!digits) return t('Please enter your phone number.', 'لطفاً شماره تلفن خود را وارد کنید.');
-    // Get the subscriber portion (strip leading 0 if present)
-    // Valid inputs: 0700123456 (10 digits) or 700123456 (9 digits) or 7471173838 (10 — treat as 93+7 prefix? No.)
-    // Afghan subscriber numbers are 9 digits: 7XX XXX XXX
-    // User can type: 0700123456 (with 0) or 700123456 (without 0) — both valid
-    const sub = digits.startsWith('0') ? digits.slice(1) : digits;
-    if (sub.length < 9) return t('Phone number too short. Format: 0700 123456 or 700 123456', 'شماره کوتاه است. فرمت: ۰۷۰۰ ۱۲۳۴۵۶ یا ۷۰۰ ۱۲۳۴۵۶');
-    if (sub.length > 9) return t('Phone number too long. Use 9 digits e.g. 700 123456 or 10 digits e.g. 0700 123456', 'شماره طولانی است. مثلاً: ۷۰۰ ۱۲۳۴۵۶ یا ۰۷۰۰ ۱۲۳۴۵۶');
+    if (digits.length < 9) return t('Phone number too short. Enter at least 9 digits.', 'شماره کوتاه است. حداقل ۹ رقم وارد کنید.');
+    if (digits.length > 10) return t('Phone number too long. Enter 9 or 10 digits.', 'شماره طولانی است. ۹ یا ۱۰ رقم وارد کنید.');
     return '';
   };
 
@@ -208,7 +203,7 @@ export default function WorkerReg({ onNavigate }) {
                 <div className="ob-foot">
                   {!otpSent ? (
                     <button className="btn btn-primary btn-lg"
-                      disabled={phone.replace(/\D/g, '').length < 10}
+                      disabled={phone.replace(/\D/g, '').length < 9}
                       onClick={handlePhoneNext}>
                       <Icon name="send" className="flip" />
                       {t('Send code', 'کد را بفرستید')}

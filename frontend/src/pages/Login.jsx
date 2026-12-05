@@ -47,14 +47,14 @@ export default function Login({ onNavigate, onAdminDetected }) {
       return;
     }
 
-    // Afghan numbers: 0 + 9 digits = 10 total, or 9 digits without leading 0
+    // Accept 9 digits (700 123456) or 10 digits with leading zero (0700 123456)
     const subscriber = digits.startsWith('0') ? digits.slice(1) : digits;
     if (!digits || subscriber.length < 9) {
-      setPhoneError(t('Phone too short. Use 700 123456 (9 digits) or 0700 123456 (10 digits)', 'شماره کوتاه است. مثلاً: ۷۰۰ ۱۲۳۴۵۶ یا ۰۷۰۰ ۱۲۳۴۵۶'));
+      setPhoneError(t('Phone too short. Enter at least 9 digits.', 'شماره کوتاه است. حداقل ۹ رقم وارد کنید.'));
       return;
     }
-    if (subscriber.length > 9) {
-      setPhoneError(t('Phone too long. Use 700 123456 (9 digits) or 0700 123456 (10 digits)', 'شماره طولانی است. مثلاً: ۷۰۰ ۱۲۳۴۵۶ یا ۰۷۰۰ ۱۲۳۴۵۶'));
+    if (subscriber.length > 9 && digits.length > 10) {
+      setPhoneError(t('Phone too long. Enter 9 or 10 digits.', 'شماره طولانی است. ۹ یا ۱۰ رقم وارد کنید.'));
       return;
     }
     setPhoneError('');

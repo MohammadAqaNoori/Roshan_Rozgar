@@ -23,9 +23,8 @@ export default function CustomerReg({ onNavigate }) {
   const validatePhone = () => {
     const digits = phone.replace(/\D/g, '');
     if (!digits) return t('Please enter your phone number.', 'لطفاً شماره تلفن خود را وارد کنید.');
-    const sub = digits.startsWith('0') ? digits.slice(1) : digits;
-    if (sub.length < 9) return t('Phone too short. Use 700 123456 (9 digits) or 0700 123456 (10 digits)', 'شماره کوتاه است. مثلاً: ۷۰۰ ۱۲۳۴۵۶');
-    if (sub.length > 9) return t('Phone too long. Use 700 123456 (9 digits) or 0700 123456 (10 digits)', 'شماره طولانی است. مثلاً: ۷۰۰ ۱۲۳۴۵۶');
+    if (digits.length < 9) return t('Phone number too short. Enter at least 9 digits.', 'شماره کوتاه است. حداقل ۹ رقم وارد کنید.');
+    if (digits.length > 10) return t('Phone number too long. Enter 9 or 10 digits.', 'شماره طولانی است. ۹ یا ۱۰ رقم وارد کنید.');
     return '';
   };
 
@@ -202,7 +201,7 @@ export default function CustomerReg({ onNavigate }) {
 
                 <div className="ob-foot">
                   {!otpSent ? (
-                    <button className="btn btn-primary btn-lg" disabled={!phone.trim()} onClick={handlePhoneNext}>
+                    <button className="btn btn-primary btn-lg" disabled={phone.replace(/\D/g, '').length < 9} onClick={handlePhoneNext}>
                       <Icon name="send" className="flip" />
                       {t('Send code', 'کد را بفرستید')}
                       <Icon name="arrowR" className="flip" />
