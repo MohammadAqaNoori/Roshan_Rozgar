@@ -13,7 +13,7 @@ const freshState = () => ({
   workers: seedWorkers(),
   ob: {
     step: 0,
-    lang: 'fa',
+    lang: '',
     name: '',
     nameState: 'idle',
     profession: '',
@@ -157,7 +157,7 @@ export function AppProvider({ children }) {
     obNext: () => update((s) => ({ ...s, ob: { ...s.ob, step: Math.min(s.ob.step + 1, 9) } })),
     obBack: () => update((s) => ({ ...s, ob: { ...s.ob, step: Math.max(s.ob.step - 1, 0) } })),
     obJump: (step) => update((s) => ({ ...s, ob: { ...s.ob, step } })),
-    obLang: (lang) => update((s) => ({ ...s, ob: { ...s.ob, lang, step: Math.min(s.ob.step + 1, 9) }, lang })),
+    obLang: (lang) => update((s) => ({ ...s, ob: { ...s.ob, lang }, lang })),
     obSet: (data) => update((s) => ({ ...s, ob: { ...s.ob, ...data } })),
     obNameListen: () => {
       update((s) => ({ ...s, ob: { ...s.ob, nameState: 'listening' } }));
