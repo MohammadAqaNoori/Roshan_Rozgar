@@ -3,13 +3,16 @@ import { Icon } from '../lib/icons';
 import { Avatar } from '../lib/avatar';
 import { useApp, afn } from '../context/AppContext';
 import { Stars, StatusPill, SpeakBtn } from '../components/Shared';
-import { catBy, skillFa, DAY_FA, HOURS_FA } from '../lib/data';
+import { catBy, skillFa, DAY_FA, HOURS_FA, DAYS, HOURS } from '../lib/data';
 import { getMyProfile } from '../api/workers';
 
 export default function Profile({ own, onNavigate }) {
-  const { t, fa, W, wname, catName, sel, role, ob, user, workers, logout, liveMode } = useApp();
+  const { t, fa, W, wname, catName, sel, role, ob, user, workers, logout, liveMode, obSet } = useApp();
   const [liveWorker, setLiveWorker] = useState(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
+  const [editingSchedule, setEditingSchedule] = useState(false);
+  const [editDays, setEditDays] = useState([]);
+  const [editHours, setEditHours] = useState('');
 
   // In live mode, load the actual worker profile from API for own profile
   useEffect(() => {
@@ -158,15 +161,101 @@ export default function Profile({ own, onNavigate }) {
 
             {/* Schedule */}
             <section className="card">
-              <h3>{t('Working hours', 'ساعات کاری')}</h3>
-              <div className="row" style={{ marginTop: 10 }}>
-                <Icon name="calendar" />
-                <span>{isFa ? w.days.map((d) => DAY_FA[d] || d).join('، ') : w.days.join(', ')}</span>
+              <div className="row between">
+                <h3>{t('Working hours', 'ساعات کاری')}</h3>
+                {own && !editingSchedule && (
+                  <button 
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => {
+                      setEditDays([...w.days]);
+                      setEditHours(w.hours);
+                      setEditingSchedule(true);
+                    }}
+                  >
+                    <Icon name="edit" />
+                    {t('Edit', 'ویرایش')}
+                  </button>
+                )}
               </div>
-              <div className="row">
-                <Icon name="clock" />
-                <span>{isFa ? (HOURS_FA[w.hours] || w.hours) : w.hours}</span>
-              </div>
+              
+              {!editingSchedule ? (
+                <>
+                  <div className="row" style={{ marginTop: 10 }}>
+                    <Icon name="calendar" />
+                    <span>{isFa ? w.days.map((d) => DAY_FA[d] || d).join('، ') : w.days.join(', ')}</span>
+                  </div>
+                  <div className="row">
+                    <Icon name="clock" />
+                    <span>{isFa ? (HOURS_FA[w.hours] || w.hours) : w.hours}</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div style={{ marginTop: 12 }}>
+                    <p className="small muted" style={{ marginBottom: 8 }}>
+                      {t('Tap the days you usually work.', 'روزهایی که معمولاً کار می‌کنید را انتخاب کنید.')}
+                    </p>
+                    <div className="daygrid">
+                      {DAYS.map(({ key, tKey }) => (
+                        <button
+                          key={key}
+                          className={`day${editDays.includes(key) ? ' pressed' : ''}`}
+                          aria-pressed={editDays.includes(key)}
+                          onClick={() => {
+                            setEditDays(prev => 
+                              prev.includes(key) 
+                                ? prev.filter(d => d !== key)
+                                : [...prev, key]
+                            );
+                          }}
+                        >
+                          {t(tKey, tKey)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div style={{ marginTop: 16 }}>
+                    <p className="small muted" style={{ marginBottom: 8 }}>
+                      {t('Usual hours', 'ساعات معمول')}
+                    </p>
+                    <div className="choice-grid">
+                      {HOURS.map(({ val, tKey, icon }) => (
+                        <button
+                          key={val}
+                          className={`choice wide${editHours === val ? ' pressed' : ''}`}
+                          aria-pressed={editHours === val}
+                          onClick={() => setEditHours(val)}
+                        >
+                          <span className="tile" style={{ width: 44, height: 44 }} aria-hidden="true">
+                            <Icon name={icon} />
+                          </span>
+                          <span style={{ fontWeight: 600 }}>{t(tKey, tKey)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div className="row" style={{ gap: 8, marginTop: 16 }}>
+                    <button 
+                      className="btn btn-primary"
+                      onClick={() => {
+                        obSet({ days: editDays, hours: editHours });
+                        setEditingSchedule(false);
+                      }}
+                    >
+                      <Icon name="check" />
+                      {t('Save', 'ذخیره')}
+                    </button>
+                    <button 
+                      className="btn btn-outline"
+                      onClick={() => setEditingSchedule(false)}
+                    >
+                      {t('Cancel', 'لغو')}
+                    </button>
+                  </div>
+                </>
+              )}
             </section>
 
             {/* Account card — only on own profile */}

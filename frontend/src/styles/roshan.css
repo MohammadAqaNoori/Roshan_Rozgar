@@ -285,9 +285,10 @@ footer.foot a{color:#DCEFE7;text-decoration:none;display:block;padding-block:4px
 .photo-circle{width:148px;height:148px;border-radius:99px;overflow:hidden;background:var(--mint);display:grid;place-items:center;border:4px solid #fff;box-shadow:var(--sh-2)}
 .photo-circle img{width:100%;height:100%;object-fit:cover}
 .daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-.day{border:2px solid var(--line);border-radius:14px;background:var(--surface);min-height:56px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;padding:4px 0;cursor:pointer}
+.day{border:2px solid var(--line);border-radius:14px;background:var(--surface);min-height:56px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;padding:4px 0;cursor:pointer;position:relative;transition:all .2s}
 .day .u{font-family:var(--f-ur);font-size:12px;font-weight:400;line-height:1.6}
-.day.pressed{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.day.pressed{background:var(--emerald);border-color:var(--emerald);color:#fff;transform:scale(1.05)}
+.day.pressed::after{content:'✓';position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--emerald);display:grid;place-items:center;font-size:12px;font-weight:700;box-shadow:0 2px 6px rgba(0,100,0,.2);animation:checkBounce .3s cubic-bezier(.2,1.6,.4,1)}
 .success-burst{display:grid;place-items:center;text-align:center;gap:12px;padding:12px 0}
 .burst{width:120px;height:120px;border-radius:99px;background:var(--success);display:grid;place-items:center;color:#fff;box-shadow:0 0 0 12px var(--success-50),0 0 0 24px rgba(38,155,105,.07);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .burst .ico{width:56px;height:56px;stroke-width:3}

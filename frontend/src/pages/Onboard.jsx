@@ -455,7 +455,7 @@ export default function Onboard({ onNavigate }) {
               {DAYS.map(({ key, tKey }) => (
                 <button
                   key={key}
-                  className="day"
+                  className={`day${ob.days.includes(key) ? ' pressed' : ''}`}
                   aria-pressed={ob.days.includes(key)}
                   onClick={() => obDay(key)}
                 >
