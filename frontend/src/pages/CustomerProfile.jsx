@@ -128,12 +128,12 @@ export default function CustomerProfile({ onNavigate }) {
           <button
             className="choice wide"
             style={{ minHeight: 60 }}
-            onClick={() => onNavigate('chat')}
+            onClick={() => onNavigate('support')}
           >
             <span className="tile" style={{ width: 44, height: 44 }}><Icon name="msg" /></span>
             <span>
-              <b style={{ display: 'block' }}>{t('Messages', 'پیام‌ها')}</b>
-              <span className="small muted">{t('Chat with your worker', 'با کاریگر خود چت کنید')}</span>
+              <b style={{ display: 'block' }}>{t('Contact Support', 'تماس با پشتیبانی')}</b>
+              <span className="small muted">{t('Report a problem or ask a question', 'مشکل را گزارش دهید یا سوال بپرسید')}</span>
             </span>
             <Icon name="arrowR" className="flip" style={{ marginInlineStart: 'auto', color: 'var(--emerald)' }} />
           </button>

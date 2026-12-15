@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAdmin } from '../AdminContext';
 import { Icon } from '../../lib/icons';
+import { listTickets, updateTicket } from '../../api/support';
 
 // Demo support tickets (in production stored in DB / separate tickets table)
 const DEMO_TICKETS = [
@@ -18,25 +19,52 @@ const STATUS_STYLE = {
 
 export default function SupportSection() {
   const { showToast } = useAdmin();
-  const [tickets, setTickets] = useState(DEMO_TICKETS);
+  const [tickets, setTickets] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [selected, setSelected]   = useState(null);
   const [reply, setReply]         = useState('');
   const [filter, setFilter]       = useState('all');
 
-  const filtered = filter === 'all' ? tickets : tickets.filter(t => t.status === filter);
+  // Load tickets from real API, fall back to demo data
+  useEffect(() => {
+    listTickets()
+      .then(data => { setTickets(data && data.length ? data : DEMO_TICKETS); })
+      .catch(() => setTickets(DEMO_TICKETS))
+      .finally(() => setLoading(false));
+  }, []);
 
-  const resolve = (id) => {
-    setTickets(prev => prev.map(t => t.id === id ? { ...t, status: 'resolved', adminReply: reply || 'Issue resolved.' } : t));
-    if (selected?.id === id) setSelected(prev => ({ ...prev, status: 'resolved', adminReply: reply || 'Issue resolved.' }));
+  const resolve = async (id) => {
+    try {
+      const updated = await updateTicket(id, reply || 'Issue resolved.', 'resolved');
+      setTickets(prev => prev.map(t => t.id === id ? { ...t, ...updated } : t));
+      if (selected?.id === id) setSelected(prev => ({ ...prev, ...updated }));
+    } catch {
+      // If API fails, update locally (demo mode)
+      setTickets(prev => prev.map(t => t.id === id ? { ...t, status: 'resolved', adminReply: reply || 'Issue resolved.' } : t));
+      if (selected?.id === id) setSelected(prev => ({ ...prev, status: 'resolved', adminReply: reply || 'Issue resolved.' }));
+    }
     setReply('');
     showToast('Ticket resolved ✓', true);
   };
 
-  const close = (id) => {
+  const close = async (id) => {
+    try {
+      await updateTicket(id, '', 'closed');
+    } catch {}
     setTickets(prev => prev.map(t => t.id === id ? { ...t, status: 'closed' } : t));
     if (selected?.id === id) setSelected(prev => ({ ...prev, status: 'closed' }));
     showToast('Ticket closed', false);
   };
+
+  const filtered = filter === 'all' ? tickets : tickets.filter(t => t.status === filter);
+
+  if (loading) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {[1,2,3].map(i => <div key={i} style={{ height: 80, borderRadius: 14, background: 'rgba(255,255,255,.04)', border: '1px solid rgba(255,255,255,.08)' }} />)}
+      </div>
+    );
+  }
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: selected ? '1fr 380px' : '1fr', gap: 20 }}>

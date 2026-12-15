@@ -24,6 +24,7 @@ import WorkerDash from './pages/WorkerDash';
 import WorkerJobs from './pages/WorkerJobs';
 import Modal from './pages/Modal';
 import WorkerReg from './pages/WorkerReg';
+import Support from './pages/Support';
 
 const BARE_VIEWS = ['home', 'role', 'login', 'customerReg', 'workerReg', 'onboard'];
 const WORKER_V = ['wdash', 'wjob', 'wprofile'];
@@ -94,6 +95,7 @@ function AppInner() {
       case 'review':     return <Review onNavigate={navigate} />;
       case 'wdash':      return <WorkerDash onNavigate={navigate} />;
       case 'wjob':       return <WorkerJobs onNavigate={navigate} />;
+      case 'support':    return <Support onNavigate={navigate} />;
       default:           return <Home onNavigate={navigate} />;
     }
   };
