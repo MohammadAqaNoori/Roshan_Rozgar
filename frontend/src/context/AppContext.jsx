@@ -506,16 +506,20 @@ export function AppProvider({ children }) {
       }
     },
 
-    // Load messages for a job from API
+    // Load messages for a job from API — merges with existing to avoid flicker
     loadMessages: async (jobId) => {
       try {
-        // Use the numeric API ID if available, otherwise the stored ID
         const apiId = state.job?._apiId || jobId;
         const raw = await apiGetMessages(apiId);
         const userId = state.user?.id || 0;
-        const msgs = raw.map(m => mapMessage(m, userId));
-        update({ msgs });
-        return msgs;
+        const incoming = raw.map(m => mapMessage(m, userId));
+        // Only update state if the message count changed (avoids unnecessary re-renders during polling)
+        update((s) => {
+          const existingIds = new Set(s.msgs.map(m => m.id));
+          const hasNew = incoming.some(m => !existingIds.has(m.id));
+          return hasNew ? { ...s, msgs: incoming } : s;
+        });
+        return incoming;
       } catch (e) {
         console.error('loadMessages failed:', e);
         return null;

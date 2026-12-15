@@ -1,23 +1,62 @@
+import { useState, useEffect } from 'react';
 import { Icon } from '../lib/icons';
 import { Avatar } from '../lib/avatar';
 import { useApp, afn } from '../context/AppContext';
 import { Stars, StatusPill, SpeakBtn } from '../components/Shared';
 import { CUSTOMER, catBy, stIdx } from '../lib/data';
+import { getMyProfile } from '../api/workers';
+import { listJobs } from '../api/jobs';
 
 export default function WorkerDash({ onNavigate }) {
   const { t, ob, workers, job, W, wname, catName, setAvail, simIncoming, simCustomerConfirm, workerStep, customerConfirmDone, openModal, speak, user, liveMode, apiSetAvail } = useApp();
 
-  const me = W('ahmad');  // seeded worker — used for stats/reviews demo data
-  const active = job && stIdx(job.status) >= stIdx('confirmed') && stIdx(job.status) < stIdx('closed');
-  const incoming = job && ['requested', 'negotiating'].includes(job.status);
-  const waitConfirm = job && job.status === 'agreed';
-  const on = me.status === 'available';
+  // Live worker profile and jobs
+  const [liveProfile, setLiveProfile] = useState(null);
+  const [liveJobs,    setLiveJobs]    = useState([]);
 
-  // Show real logged-in user name first (live mode), then onboarding name, then seed fallback
-  const displayName = user?.name || (ob.name && ob.name.trim() ? ob.name.trim() : me.name);
-  const displayTrade = ob.profession ? ob.profession : me.cat;
-  const displayArea = ob.area ? ob.area : me.area;
-  const tradeObj = catBy(displayTrade);
+  useEffect(() => {
+    if (!liveMode) return;
+    // Load own worker profile
+    getMyProfile()
+      .then(p => { if (p) setLiveProfile(p); })
+      .catch(() => {});
+    // Load job list
+    listJobs()
+      .then(jobs => { if (jobs) setLiveJobs(jobs); })
+      .catch(() => {});
+  }, [liveMode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Fallback to seeded worker when no live profile
+  const me = W('ahmad');
+
+  // Real stats from API or seed fallback
+  const rating   = liveProfile?.rating_avg   ?? me.rating;
+  const jobCount = liveProfile?.total_jobs    ?? me.jobs;
+  const revCount = liveProfile?.total_reviews ?? me.count;
+  const myStatus = liveProfile?.status        ?? me.status;
+
+  const active      = job && stIdx(job.status) >= stIdx('confirmed') && stIdx(job.status) < stIdx('closed');
+  const incoming    = job && ['requested', 'negotiating'].includes(job.status);
+  const waitConfirm = job && job.status === 'agreed';
+  const on          = myStatus === 'available';
+
+  // Display info — real API data first, then onboarding, then seed fallback
+  const displayName  = user?.name        || (ob.name && ob.name.trim() ? ob.name.trim() : me.name);
+  const displayTrade = liveProfile?.trade || ob.profession || me.cat;
+  const displayArea  = liveProfile?.area_name?.split(',')[0]?.trim() || ob.area || me.area;
+  const tradeObj     = catBy(displayTrade);
+
+  // Completed jobs from live API or demo data
+  const completedJobs = liveMode && liveJobs.length
+    ? liveJobs.filter(j => j.status === 'completed')
+    : null; // null = use demo data below
+
+  // Earned this week from live completed jobs
+  const earned = liveMode && liveJobs.length
+    ? liveJobs
+        .filter(j => j.status === 'completed' && j.agreed_price)
+        .reduce((s, j) => s + j.agreed_price, 0)
+    : 9400 + (job && stIdx(job.status) >= stIdx('closed') ? (job.price || 0) : 0);
 
   // Availability card
   const availCard = (
@@ -188,8 +227,6 @@ export default function WorkerDash({ onNavigate }) {
     );
   }
 
-  const earned = 9400 + (job && stIdx(job.status) >= stIdx('closed') ? job.price : 0);
-
   return (
     <main className="appmain">
       <div className="wrap stack" style={{ gap: 18 }}>
@@ -223,8 +260,8 @@ export default function WorkerDash({ onNavigate }) {
           <div className="stack" style={{ gap: 18 }}>
             {/* Stats */}
             <div className="statrow">
-              <div className="stat"><Icon name="star" /><b className="num">{me.rating.toFixed(1)}</b><span>{t('rating', 'امتیاز')} · {me.count}</span></div>
-              <div className="stat"><Icon name="checkCircle" /><b className="num">{me.jobs}</b><span>{t('jobs done', 'کار انجام شده')}</span></div>
+              <div className="stat"><Icon name="star" /><b className="num">{Number(rating).toFixed(1)}</b><span>{t('rating', 'امتیاز')} · {revCount}</span></div>
+              <div className="stat"><Icon name="checkCircle" /><b className="num">{jobCount}</b><span>{t('jobs done', 'کار انجام شده')}</span></div>
               <div className="stat"><Icon name="wallet" /><b className="num" style={{ fontSize: 20 }}>{afn(earned)}</b><span>{t('this week', 'این هفته')}</span></div>
             </div>
             <p className="xs muted" style={{ marginTop: -8 }}>
@@ -259,12 +296,14 @@ export default function WorkerDash({ onNavigate }) {
                 <h2 style={{ fontSize: 18 }}>{t('Latest reviews', 'آخرین نظرها')}</h2>
                 <button className="btn btn-ghost btn-sm" onClick={() => onNavigate('wprofile')}>{t('All', 'همه')}</button>
               </div>
-              {me.reviews.slice(0, 2).map((r, i) => (
+              {me.reviews.slice(0, 2).length > 0 ? me.reviews.slice(0, 2).map((r, i) => (
                 <div key={i} className="review">
                   <div className="row between"><b>{r.by}</b><Stars n={r.stars} /></div>
                   {r.text && <p className="small">{r.text}</p>}
                 </div>
-              ))}
+              )) : (
+                <p className="muted small">{t('No reviews yet. Complete jobs to earn reviews.', 'هنوز نظری نیست. کارها را تکمیل کنید تا نظر دریافت کنید.')}</p>
+              )}
             </section>
           </div>
         </div>

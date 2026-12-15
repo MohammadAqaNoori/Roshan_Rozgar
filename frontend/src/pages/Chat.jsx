@@ -21,14 +21,26 @@ export default function Chat({ onNavigate }) {
   } = useApp();
 
   const [draft, setDraft] = useState('');
-  const msgsRef = useRef(null);
+  const msgsRef  = useRef(null);
+  const pollRef  = useRef(null);  // interval handle for chat polling
   const { recording, start: startRec, stop: stopRec, audioBlob, mimeType, duration, error: recError, reset: resetRec } = useVoiceRecorder();
 
-  // Load messages from backend when in live mode and job exists
+  // Real-time chat: poll for new messages every 3 seconds in live mode
   useEffect(() => {
-    if (liveMode && job?._apiId && loadMessages) {
+    if (!liveMode || !job?._apiId || !loadMessages) return;
+
+    // Load immediately on mount
+    loadMessages(job._apiId);
+
+    // Then poll every 3 seconds
+    pollRef.current = setInterval(() => {
       loadMessages(job._apiId);
-    }
+    }, 3000);
+
+    // Clean up on unmount or when job/mode changes
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current);
+    };
   }, [liveMode, job?._apiId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Auto-scroll to bottom whenever messages or typing indicator changes
