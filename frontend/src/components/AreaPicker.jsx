@@ -18,12 +18,8 @@ export function AreaPicker({ lang, value, onChange }) {
   const num  = (n) => isFa ? toPersiDigits(n) : String(n);
 
   // Track which province and district are selected for navigation
-  const [activeProvince, setActiveProvince] = useState(() => {
-    if (value?.provinceId) {
-      return AFGHANISTAN_PROVINCES.find((p) => p.id === value.provinceId) ?? null;
-    }
-    return null;
-  });
+  // Always start at province search level, don't auto-drill down
+  const [activeProvince, setActiveProvince] = useState(null);
 
   const [activeDistrict, setActiveDistrict] = useState(() => {
     // Start at province level - no auto-drill-down
