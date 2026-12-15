@@ -3,7 +3,7 @@ import { Icon } from '../lib/icons';
 import { Avatar } from '../lib/avatar';
 import { useApp, afn } from '../context/AppContext';
 import { Stars, StatusPill, SpeakBtn } from '../components/Shared';
-import { catBy, skillFa, DAY_FA, HOURS_FA, DAYS, HOURS } from '../lib/data';
+import { catBy, skillFa, DAY_FA, HOURS_FA } from '../lib/data';
 import { getMyProfile } from '../api/workers';
 
 export default function Profile({ own, onNavigate }) {
@@ -13,6 +13,23 @@ export default function Profile({ own, onNavigate }) {
   const [editingSchedule, setEditingSchedule] = useState(false);
   const [editDays, setEditDays] = useState([]);
   const [editHours, setEditHours] = useState('');
+
+  // Days and Hours options (same as Onboard.jsx)
+  const DAYS = [
+    { key: 'Sat', tKey: 'sat' },
+    { key: 'Sun', tKey: 'sun' },
+    { key: 'Mon', tKey: 'mon' },
+    { key: 'Tue', tKey: 'tue' },
+    { key: 'Wed', tKey: 'wed' },
+    { key: 'Thu', tKey: 'thu' },
+    { key: 'Fri', tKey: 'fri' },
+  ];
+  const HOURS = [
+    { val: '9 AM – 1 PM',  tKey: 'morning',   icon: 'sun' },
+    { val: '1 PM – 6 PM',  tKey: 'afternoon', icon: 'sun' },
+    { val: '8 AM – 7 PM',  tKey: 'fullday',   icon: 'sun' },
+    { val: '7 AM – 9 PM',  tKey: 'extended',  icon: 'moon' },
+  ];
 
   // In live mode, load the actual worker profile from API for own profile
   useEffect(() => {
