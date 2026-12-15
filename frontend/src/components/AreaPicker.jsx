@@ -31,6 +31,7 @@ export function AreaPicker({ lang, value, onChange }) {
   });
 
   const [query, setQuery] = useState('');
+  const [showProvinces, setShowProvinces] = useState(false);
 
   // ── helpers ────────────────────────────────────────────────────────────────
   const provinceName = (p) => isFa ? p.name.prs : p.name.en;
@@ -73,6 +74,7 @@ export function AreaPicker({ lang, value, onChange }) {
   const goBackToProvinces = () => {
     setActiveProvince(null);
     setQuery('');
+    setShowProvinces(false);
   };
 
   // ── render ─────────────────────────────────────────────────────────────────
@@ -86,7 +88,11 @@ export function AreaPicker({ lang, value, onChange }) {
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setShowProvinces(true);
+            }}
+            onFocus={() => setShowProvinces(true)}
             placeholder={s('search-province')}
             aria-label={s('search-province')}
             dir={isFa ? 'rtl' : 'ltr'}
@@ -95,7 +101,10 @@ export function AreaPicker({ lang, value, onChange }) {
             <button
               className="icon-btn"
               style={{ width: 36, height: 36 }}
-              onClick={() => setQuery('')}
+              onClick={() => {
+                setQuery('');
+                setShowProvinces(false);
+              }}
               aria-label="Clear search"
             >
               <Icon name="x" aria-hidden="true" />
@@ -105,7 +114,7 @@ export function AreaPicker({ lang, value, onChange }) {
       )}
 
       {/* ── Step 1: Province selection ────────────────────────────────────── */}
-      {!activeProvince && (
+      {!activeProvince && showProvinces && (
         <div style={{ marginTop: 18 }}>
           <p className="eyebrow" style={{ marginBottom: 10 }}>
             {s('select-province')}
