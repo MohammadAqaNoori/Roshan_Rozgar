@@ -177,14 +177,6 @@ export default function Login({ onNavigate, onAdminDetected }) {
                     <Icon name="info" />{' '}
                     {t('9 digits: 700 123456 — or 10 digits with 0: 0700 123456', 'وارد کنید: ۷۰۰ ۱۲۳۴۵۶ (۹ رقم) یا ۰۷۰۰ ۱۲۳۴۵۶ (۱۰ رقم با صفر)')}
                   </p>
-
-                  {/* Demo hint when backend not running */}
-                  {!liveMode && (
-                    <p className="xs muted" style={{ marginTop: 4 }}>
-                      <Icon name="star" />{' '}
-                      {t('Demo: use 0700100100 (customer) or 0700111001 (worker)', 'نمونه: ۰۷۰۰۱۰۰۱۰۰ (مشتری) یا ۰۷۰۰۱۱۱۰۰۱ (کاریگر)')}
-                    </p>
-                  )}
                 </div>
 
                 <div className="ob-foot">
