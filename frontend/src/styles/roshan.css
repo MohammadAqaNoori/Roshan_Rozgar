@@ -617,3 +617,11 @@ label.lbl{display:block;font-weight:700;font-size:14px;margin-bottom:8px;color:v
 .area-card-other{border-style:dashed;min-height:60px}
 .area-card-other .area-card-name{color:var(--muted);font-weight:600;font-size:13px}
 .area-card-other.area-card-sel .area-card-name{color:var(--forest)}
+
+/* Province list - simple vertical list */
+.province-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;max-height:400px;overflow-y:auto}
+.province-list-item{background:var(--surface);border:0;border-bottom:1px solid var(--line);padding:16px 18px;text-align:left;cursor:pointer;transition:background .12s;font-size:15px;font-weight:500;color:var(--ink)}
+.province-list-item:last-child{border-bottom:0}
+.province-list-item:hover{background:var(--mint-2)}
+.province-list-item-sel{background:var(--mint)!important;color:var(--emerald)!important;font-weight:700}
+html[lang="fa"] .province-list-item,html[lang="ur"] .province-list-item{text-align:right}

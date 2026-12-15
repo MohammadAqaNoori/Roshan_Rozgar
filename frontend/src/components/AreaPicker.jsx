@@ -119,26 +119,23 @@ export function AreaPicker({ lang, value, onChange }) {
             {s('all-34-provinces')}
           </p>
 
-          <div className="area-grid area-grid-districts">
+          <div className="province-list">
             {filteredProvinces.map((province) => {
               const isProvinceSel = value?.provinceId === province.id;
               return (
                 <button
                   key={province.id}
-                  className={`area-card${isProvinceSel ? ' area-card-sel' : ''}`}
+                  className={`province-list-item${isProvinceSel ? ' province-list-item-sel' : ''}`}
                   aria-pressed={isProvinceSel}
                   onClick={() => pickProvince(province)}
                 >
-                  <span className="area-card-name">{provinceName(province)}</span>
-                  <span className="area-card-sub">
-                    {num(province.districts.length)} {s('districts')}
-                  </span>
+                  {provinceName(province)}
                 </button>
               );
             })}
 
             {filteredProvinces.length === 0 && (
-              <p className="muted small" style={{ gridColumn: '1/-1', padding: 12 }}>
+              <p className="muted small" style={{ padding: 12 }}>
                 {isFa ? 'نتیجه‌ای یافت نشد.' : 'No results found.'}
               </p>
             )}
