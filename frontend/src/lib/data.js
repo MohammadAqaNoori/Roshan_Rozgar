@@ -45,6 +45,29 @@ export const skillFa = (enSkill) => {
 // Day name translations
 export const DAY_FA = { Sat: 'شنبه', Sun: 'یکشنبه', Mon: 'دوشنبه', Tue: 'سه‌شنبه', Wed: 'چهارشنبه', Thu: 'پنجشنبه', Fri: 'جمعه' };
 
+// Day objects for schedule editor
+export const DAYS = [
+  { key: 'Sat', tKey: 'sat' },
+  { key: 'Sun', tKey: 'sun' },
+  { key: 'Mon', tKey: 'mon' },
+  { key: 'Tue', tKey: 'tue' },
+  { key: 'Wed', tKey: 'wed' },
+  { key: 'Thu', tKey: 'thu' },
+  { key: 'Fri', tKey: 'fri' },
+];
+
+// Hours options for schedule editor
+export const HOURS = [
+  { val: '9 AM – 1 PM',  tKey: 'morning',   icon: 'sun'      },
+  { val: '1 PM – 6 PM',  tKey: 'afternoon', icon: 'sun'      },
+  { val: '6 PM – 10 PM', tKey: 'evening',   icon: 'clock'    },
+  { val: '8 AM – 7 PM',  tKey: 'full-day',  icon: 'calendar' },
+  { val: '7 AM – 9 PM',  tKey: 'full-day',  icon: 'calendar' },
+  { val: '8 AM – 6 PM',  tKey: 'morning',   icon: 'sun'      },
+  { val: '9 AM – 7 PM',  tKey: 'afternoon', icon: 'sun'      },
+  { val: '9 AM – 8 PM',  tKey: 'evening',   icon: 'clock'    },
+];
+
 // Hours translation map (common patterns)
 export const HOURS_FA = {
   '8 AM – 7 PM':  '۸ صبح تا ۷ شب',
