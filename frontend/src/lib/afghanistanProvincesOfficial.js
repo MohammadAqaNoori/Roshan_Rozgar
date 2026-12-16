@@ -548,11 +548,138 @@ export const AFGHANISTAN_PROVINCES = [
     districtCount: 15,
     geo: { lat: '36.67', lon: '67.078' },
     districts: [
-      { id: 'AF2101', name: { en: 'Mazar-i-Sharif', prs: 'مزار شریف' } },
-      { id: 'AF2102', name: { en: 'Balkh District', prs: 'ولسوالی بلخ' } },
-      { id: 'AF2103', name: { en: 'Dehdadi', prs: 'دهدادی' } },
-      { id: 'AF2104', name: { en: 'Chimtal', prs: 'چمتال' } },
-      { id: 'AF2105', name: { en: 'Khulm', prs: 'خلم' } },
+      { 
+        id: 'AF2101', 
+        name: { en: 'Mazar-e-Sharif', prs: 'مزار شریف' },
+        places: [
+          { id: 'AF2101001', name: { en: 'Blue Mosque (Rawza-e-Sharif)', prs: 'مسجد کبود (روضه شریف)' } },
+          { id: 'AF2101002', name: { en: 'Karte Ariana', prs: 'کارته آریانا' } },
+          { id: 'AF2101003', name: { en: 'Karte Bakhtar', prs: 'کارته بختر' } },
+          { id: 'AF2101004', name: { en: 'Shahr-e-Naw', prs: 'شهر نو' } },
+          { id: 'AF2101005', name: { en: 'Kefayat Market', prs: 'بازار کفایت' } },
+          { id: 'AF2101006', name: { en: 'Darwaza-e-Balkh', prs: 'دروازه بلخ' } },
+          { id: 'AF2101007', name: { en: 'Darwaza-e-Tashqurghan', prs: 'دروازه تاشقرغان' } },
+        ]
+      },
+      { 
+        id: 'AF2102', 
+        name: { en: 'Balkh', prs: 'بلخ' },
+        places: [
+          { id: 'AF2102001', name: { en: 'Ancient Balkh', prs: 'بلخ باستان' } },
+          { id: 'AF2102002', name: { en: 'Bala Hisar', prs: 'بالا حصار' } },
+          { id: 'AF2102003', name: { en: 'Haji Piyada Mosque', prs: 'مسجد حاجی پیاده' } },
+          { id: 'AF2102004', name: { en: 'Rabia Balkhi Tomb', prs: 'مقبره رابعه بلخی' } },
+          { id: 'AF2102005', name: { en: 'Khwaja Abu Nasr Parsa Shrine', prs: 'زیارت خواجه ابونصر پارسا' } },
+          { id: 'AF2102006', name: { en: 'Balkh Bazaar', prs: 'بازار بلخ' } },
+        ]
+      },
+      { 
+        id: 'AF2103', 
+        name: { en: 'Dehdadi', prs: 'دهدادی' },
+        places: [
+          { id: 'AF2103001', name: { en: 'Dehdadi Bazaar', prs: 'بازار دهدادی' } },
+          { id: 'AF2103002', name: { en: 'Dehdadi agricultural areas', prs: 'مناطق زراعتی دهدادی' } },
+        ]
+      },
+      { 
+        id: 'AF2104', 
+        name: { en: 'Nahr-e-Shahi', prs: 'نهر شاهی' },
+        places: [
+          { id: 'AF2104001', name: { en: 'Nahr-e-Shahi', prs: 'نهر شاهی' } },
+          { id: 'AF2104002', name: { en: 'Qala-e-Jangi', prs: 'قلعه جنگی' } },
+        ]
+      },
+      { 
+        id: 'AF2105', 
+        name: { en: 'Khulm (Tashqurghan)', prs: 'خلم (تاشقرغان)' },
+        places: [
+          { id: 'AF2105001', name: { en: 'Tashqurghan Bazaar', prs: 'بازار تاشقرغان' } },
+          { id: 'AF2105002', name: { en: 'Bagh-e-Jahan Nama Palace', prs: 'قصر باغ جهان نما' } },
+          { id: 'AF2105003', name: { en: 'Khulm Valley', prs: 'دره خلم' } },
+        ]
+      },
+      { 
+        id: 'AF2106', 
+        name: { en: 'Marmul', prs: 'مارمل' },
+        places: [
+          { id: 'AF2106001', name: { en: 'Marmul Valley', prs: 'دره مارمل' } },
+          { id: 'AF2106002', name: { en: 'Marmul district center', prs: 'مرکز ولسوالی مارمل' } },
+        ]
+      },
+      { 
+        id: 'AF2107', 
+        name: { en: 'Charkint', prs: 'چارکنت' },
+        places: [
+          { id: 'AF2107001', name: { en: 'Charkint Valley', prs: 'دره چارکنت' } },
+          { id: 'AF2107002', name: { en: 'Charkint district center', prs: 'مرکز ولسوالی چارکنت' } },
+        ]
+      },
+      { 
+        id: 'AF2108', 
+        name: { en: 'Sholgara', prs: 'شولگره' },
+        places: [
+          { id: 'AF2108001', name: { en: 'Sholgara Bazaar', prs: 'بازار شولگره' } },
+          { id: 'AF2108002', name: { en: 'Sholgara Valley', prs: 'دره شولگره' } },
+          { id: 'AF2108003', name: { en: 'Balkh River', prs: 'رود بلخ' } },
+        ]
+      },
+      { 
+        id: 'AF2109', 
+        name: { en: 'Chamtal', prs: 'چمتال' },
+        places: [
+          { id: 'AF2109001', name: { en: 'Chamtal Bazaar', prs: 'بازار چمتال' } },
+          { id: 'AF2109002', name: { en: 'Chamtal agricultural areas', prs: 'مناطق زراعتی چمتال' } },
+        ]
+      },
+      { 
+        id: 'AF2110', 
+        name: { en: 'Char Bolak', prs: 'چاربولک' },
+        places: [
+          { id: 'AF2110001', name: { en: 'Char Bolak district center', prs: 'مرکز ولسوالی چاربولک' } },
+          { id: 'AF2110002', name: { en: 'agricultural settlements', prs: 'سکونتگاه‌های زراعتی' } },
+        ]
+      },
+      { 
+        id: 'AF2111', 
+        name: { en: 'Dawlatabad', prs: 'دولت آباد' },
+        places: [
+          { id: 'AF2111001', name: { en: 'Dawlatabad Bazaar', prs: 'بازار دولت آباد' } },
+          { id: 'AF2111002', name: { en: 'Dawlatabad agricultural areas', prs: 'مناطق زراعتی دولت آباد' } },
+        ]
+      },
+      { 
+        id: 'AF2112', 
+        name: { en: 'Shortepa', prs: 'شورتپه' },
+        places: [
+          { id: 'AF2112001', name: { en: 'Shortepa district center', prs: 'مرکز ولسوالی شورتپه' } },
+          { id: 'AF2112002', name: { en: 'Amu Darya riverside settlements', prs: 'سکونتگاه‌های کناره آمودریا' } },
+        ]
+      },
+      { 
+        id: 'AF2113', 
+        name: { en: 'Kaldar', prs: 'کلدار' },
+        places: [
+          { id: 'AF2113001', name: { en: 'Hairatan Port', prs: 'بندر حیرتان' } },
+          { id: 'AF2113002', name: { en: 'Hairatan Railway Station', prs: 'ایستگاه راه آهن حیرتان' } },
+          { id: 'AF2113003', name: { en: 'Afghanistan–Uzbekistan Friendship Bridge', prs: 'پل دوستی افغانستان-ازبکستان' } },
+        ]
+      },
+      { 
+        id: 'AF2114', 
+        name: { en: 'Kishindih', prs: 'کشنده' },
+        places: [
+          { id: 'AF2114001', name: { en: 'Kishindih Valley', prs: 'دره کشنده' } },
+          { id: 'AF2114002', name: { en: 'Kishindih district center', prs: 'مرکز ولسوالی کشنده' } },
+        ]
+      },
+      { 
+        id: 'AF2115', 
+        name: { en: 'Zari', prs: 'زاری' },
+        places: [
+          { id: 'AF2115001', name: { en: 'Zari Valley', prs: 'دره زاری' } },
+          { id: 'AF2115002', name: { en: 'Zari district center', prs: 'مرکز ولسوالی زاری' } },
+        ]
+      },
     ],
   },
   {
