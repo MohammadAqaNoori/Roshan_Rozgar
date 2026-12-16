@@ -227,11 +227,150 @@ export const AFGHANISTAN_PROVINCES = [
     districtCount: 16,
     geo: { lat: '34.197', lon: '62.131' },
     districts: [
-      { id: 'AF3201', name: { en: 'Herat City', prs: 'شهر هرات' } },
-      { id: 'AF3202', name: { en: 'Injil', prs: 'انجیل' } },
-      { id: 'AF3203', name: { en: 'Guzara', prs: 'گذره' } },
-      { id: 'AF3204', name: { en: 'Pashtun Zarghun', prs: 'پشتون زرغون' } },
-      { id: 'AF3205', name: { en: 'Karukh', prs: 'کرخ' } },
+      { 
+        id: 'AF3201', 
+        name: { en: 'Herat', prs: 'هرات' },
+        places: [
+          { id: 'AF3201001', name: { en: 'Herat Citadel', prs: 'ارگ هرات' } },
+          { id: 'AF3201002', name: { en: 'Jami Mosque', prs: 'مسجد جامع' } },
+          { id: 'AF3201003', name: { en: 'Musalla Complex', prs: 'مجموعه مصلی' } },
+          { id: 'AF3201004', name: { en: 'Chahar Suq', prs: 'چهارسوق' } },
+          { id: 'AF3201005', name: { en: 'Darb-e-Iraq', prs: 'درب عراق' } },
+          { id: 'AF3201006', name: { en: 'Darb-e-Kandahar', prs: 'درب کندهار' } },
+          { id: 'AF3201007', name: { en: 'Shahr-e-Naw', prs: 'شهر نو' } },
+          { id: 'AF3201008', name: { en: 'Bagh-e-Azadi', prs: 'باغ آزادی' } },
+        ]
+      },
+      { 
+        id: 'AF3202', 
+        name: { en: 'Injil', prs: 'انجیل' },
+        places: [
+          { id: 'AF3202001', name: { en: 'Gozargah', prs: 'گذرگاه' } },
+          { id: 'AF3202002', name: { en: 'Jebrael', prs: 'جبرائیل' } },
+          { id: 'AF3202003', name: { en: 'Takht-e-Safar', prs: 'تخت سفر' } },
+          { id: 'AF3202004', name: { en: 'Bagh-e-Murad', prs: 'باغ مراد' } },
+          { id: 'AF3202005', name: { en: 'Gawhar Shad area', prs: 'منطقه گوهرشاد' } },
+        ]
+      },
+      { 
+        id: 'AF3203', 
+        name: { en: 'Guzara', prs: 'گذره' },
+        places: [
+          { id: 'AF3203001', name: { en: 'Herat Airport', prs: 'میدان هوایی هرات' } },
+          { id: 'AF3203002', name: { en: 'Guzara Bazaar', prs: 'بازار گذره' } },
+          { id: 'AF3203003', name: { en: 'Industrial Park', prs: 'پارک صنعتی' } },
+          { id: 'AF3203004', name: { en: 'Siyawshan', prs: 'سیاوشان' } },
+        ]
+      },
+      { 
+        id: 'AF3204', 
+        name: { en: 'Karukh', prs: 'کرخ' },
+        places: [
+          { id: 'AF3204001', name: { en: 'Karukh Bazaar', prs: 'بازار کرخ' } },
+          { id: 'AF3204002', name: { en: 'Karukh Valley', prs: 'دره کرخ' } },
+        ]
+      },
+      { 
+        id: 'AF3205', 
+        name: { en: 'Pashtun Zarghun', prs: 'پشتون زرغون' },
+        places: [
+          { id: 'AF3205001', name: { en: 'Pashtun Zarghun Bazaar', prs: 'بازار پشتون زرغون' } },
+          { id: 'AF3205002', name: { en: 'Marwa', prs: 'مروه' } },
+          { id: 'AF3205003', name: { en: 'Hari River Valley', prs: 'دره هری رود' } },
+        ]
+      },
+      { 
+        id: 'AF3206', 
+        name: { en: 'Obe', prs: 'اوبه' },
+        places: [
+          { id: 'AF3206001', name: { en: 'Obe Bazaar', prs: 'بازار اوبه' } },
+          { id: 'AF3206002', name: { en: 'Obe Hot Springs', prs: 'چشمه های آب گرم اوبه' } },
+          { id: 'AF3206003', name: { en: 'Hari River Valley', prs: 'دره هری رود' } },
+        ]
+      },
+      { 
+        id: 'AF3207', 
+        name: { en: 'Chishti Sharif', prs: 'چشتی شریف' },
+        places: [
+          { id: 'AF3207001', name: { en: 'Chishti Sharif Bazaar', prs: 'بازار چشتی شریف' } },
+          { id: 'AF3207002', name: { en: 'Chishti Sharif Historical Domes', prs: 'گنبدهای تاریخی چشتی شریف' } },
+          { id: 'AF3207003', name: { en: 'Salma Dam', prs: 'بند سلما' } },
+        ]
+      },
+      { 
+        id: 'AF3208', 
+        name: { en: 'Farsi', prs: 'فارسی' },
+        places: [
+          { id: 'AF3208001', name: { en: 'Farsi Bazaar', prs: 'بازار فارسی' } },
+          { id: 'AF3208002', name: { en: 'Farsi Valley', prs: 'دره فارسی' } },
+        ]
+      },
+      { 
+        id: 'AF3209', 
+        name: { en: 'Adraskan', prs: 'ادرسکن' },
+        places: [
+          { id: 'AF3209001', name: { en: 'Adraskan Bazaar', prs: 'بازار ادرسکن' } },
+          { id: 'AF3209002', name: { en: 'Adraskan Valley', prs: 'دره ادرسکن' } },
+        ]
+      },
+      { 
+        id: 'AF3210', 
+        name: { en: 'Shindand', prs: 'شیندند' },
+        places: [
+          { id: 'AF3210001', name: { en: 'Shindand Bazaar', prs: 'بازار شیندند' } },
+          { id: 'AF3210002', name: { en: 'Sabzawar', prs: 'سبزوار' } },
+          { id: 'AF3210003', name: { en: 'Shindand Valley', prs: 'دره شیندند' } },
+        ]
+      },
+      { 
+        id: 'AF3211', 
+        name: { en: 'Kushk (Robat-e-Sangi)', prs: 'کشک (رباط سنگی)' },
+        places: [
+          { id: 'AF3211001', name: { en: 'Robat-e-Sangi Bazaar', prs: 'بازار رباط سنگی' } },
+          { id: 'AF3211002', name: { en: 'Torghundi', prs: 'تورغندی' } },
+        ]
+      },
+      { 
+        id: 'AF3212', 
+        name: { en: 'Kushk-e-Kohna', prs: 'کشک کهنه' },
+        places: [
+          { id: 'AF3212001', name: { en: 'Kushk-e-Kohna Bazaar', prs: 'بازار کشک کهنه' } },
+          { id: 'AF3212002', name: { en: 'Kushk River Valley', prs: 'دره رود کشک' } },
+        ]
+      },
+      { 
+        id: 'AF3213', 
+        name: { en: 'Gulran', prs: 'گلران' },
+        places: [
+          { id: 'AF3213001', name: { en: 'Gulran Bazaar', prs: 'بازار گلران' } },
+          { id: 'AF3213002', name: { en: 'Gulran Plains', prs: 'دشت گلران' } },
+        ]
+      },
+      { 
+        id: 'AF3214', 
+        name: { en: 'Kohsan', prs: 'کهسان' },
+        places: [
+          { id: 'AF3214001', name: { en: 'Islam Qala', prs: 'اسلام قلعه' } },
+          { id: 'AF3214002', name: { en: 'Kohsan Bazaar', prs: 'بازار کهسان' } },
+          { id: 'AF3214003', name: { en: 'Islam Qala Border Crossing', prs: 'گذرگاه مرزی اسلام قلعه' } },
+        ]
+      },
+      { 
+        id: 'AF3215', 
+        name: { en: 'Zinda Jan', prs: 'زنده جان' },
+        places: [
+          { id: 'AF3215001', name: { en: 'Zinda Jan Bazaar', prs: 'بازار زنده جان' } },
+          { id: 'AF3215002', name: { en: 'Hari River Valley', prs: 'دره هری رود' } },
+        ]
+      },
+      { 
+        id: 'AF3216', 
+        name: { en: 'Ghoryan', prs: 'غوریان' },
+        places: [
+          { id: 'AF3216001', name: { en: 'Ghoryan Bazaar', prs: 'بازار غوریان' } },
+          { id: 'AF3216002', name: { en: 'Ghoryan Railway Station', prs: 'ایستگاه راه آهن غوریان' } },
+        ]
+      },
     ],
   },
   {
