@@ -376,14 +376,170 @@ export const AFGHANISTAN_PROVINCES = [
   {
     id: 'AF27',
     name: { en: 'Kandahar', prs: 'کندهار' },
-    districtCount: 16,
+    districtCount: 17,
     geo: { lat: '31.045', lon: '65.71' },
     districts: [
-      { id: 'AF2701', name: { en: 'Kandahar City', prs: 'شهر کندهار' } },
-      { id: 'AF2702', name: { en: 'Dand', prs: 'دند' } },
-      { id: 'AF2703', name: { en: 'Daman', prs: 'دامان' } },
-      { id: 'AF2704', name: { en: 'Arghandab', prs: 'ارغنداب' } },
-      { id: 'AF2705', name: { en: 'Panjwai', prs: 'پنجوایی' } },
+      { 
+        id: 'AF2701', 
+        name: { en: 'Kandahar', prs: 'کندهار' },
+        places: [
+          { id: 'AF2701001', name: { en: 'Aino Mina', prs: 'عینو مینه' } },
+          { id: 'AF2701002', name: { en: 'Ahmad Shah Baba Mausoleum', prs: 'مقبره احمد شاه بابا' } },
+          { id: 'AF2701003', name: { en: 'Kherqa Sharif', prs: 'خرقه شریف' } },
+          { id: 'AF2701004', name: { en: 'Shahr-e-Naw', prs: 'شهر نو' } },
+          { id: 'AF2701005', name: { en: 'Mirwais Mina', prs: 'میرویس مینه' } },
+          { id: 'AF2701006', name: { en: 'Eidgah', prs: 'عیدگاه' } },
+          { id: 'AF2701007', name: { en: 'Char Suq', prs: 'چهار سوق' } },
+          { id: 'AF2701008', name: { en: 'Sarposa', prs: 'سارپوزه' } },
+          { id: 'AF2701009', name: { en: 'Chilzina', prs: 'چهلزینه' } },
+          { id: 'AF2701010', name: { en: 'Shah Bazaar', prs: 'شاه بازار' } },
+        ]
+      },
+      { 
+        id: 'AF2702', 
+        name: { en: 'Arghandab', prs: 'ارغنداب' },
+        places: [
+          { id: 'AF2702001', name: { en: 'Baba Wali Shrine', prs: 'زیارت بابا ولی' } },
+          { id: 'AF2702002', name: { en: 'Arghandab Valley', prs: 'دره ارغنداب' } },
+          { id: 'AF2702003', name: { en: 'Kohak', prs: 'کوهک' } },
+          { id: 'AF2702004', name: { en: 'Tabin', prs: 'تابین' } },
+          { id: 'AF2702005', name: { en: 'Jilawur', prs: 'جیلاور' } },
+        ]
+      },
+      { 
+        id: 'AF2703', 
+        name: { en: 'Dand', prs: 'دند' },
+        places: [
+          { id: 'AF2703001', name: { en: 'Dand Bazaar', prs: 'بازار دند' } },
+          { id: 'AF2703002', name: { en: 'Karz Village', prs: 'قریه کرز' } },
+          { id: 'AF2703003', name: { en: 'Deh-e-Bagh', prs: 'ده باغ' } },
+          { id: 'AF2703004', name: { en: 'Nakhonay', prs: 'نخونی' } },
+        ]
+      },
+      { 
+        id: 'AF2704', 
+        name: { en: 'Daman', prs: 'دامان' },
+        places: [
+          { id: 'AF2704001', name: { en: 'Kandahar International Airport', prs: 'میدان هوایی بین‌المللی کندهار' } },
+          { id: 'AF2704002', name: { en: 'Daman Bazaar', prs: 'بازار دامان' } },
+          { id: 'AF2704003', name: { en: 'Mandisar', prs: 'ماندیسار' } },
+        ]
+      },
+      { 
+        id: 'AF2705', 
+        name: { en: 'Panjwayi', prs: 'پنجوایی' },
+        places: [
+          { id: 'AF2705001', name: { en: 'Panjwayi Bazaar', prs: 'بازار پنجوایی' } },
+          { id: 'AF2705002', name: { en: 'Bazar-e-Panjwayi', prs: 'بازار پنجوایی' } },
+          { id: 'AF2705003', name: { en: 'Zangabad', prs: 'زنگ آباد' } },
+          { id: 'AF2705004', name: { en: 'Mushan', prs: 'موشان' } },
+          { id: 'AF2705005', name: { en: 'Talokan', prs: 'طالقان' } },
+        ]
+      },
+      { 
+        id: 'AF2706', 
+        name: { en: 'Zhari', prs: 'ژیری' },
+        places: [
+          { id: 'AF2706001', name: { en: 'Sangsar', prs: 'سنگسار' } },
+          { id: 'AF2706002', name: { en: 'Pashmul', prs: 'پشمل' } },
+          { id: 'AF2706003', name: { en: 'Howz-e-Madad', prs: 'حوض مدد' } },
+          { id: 'AF2706004', name: { en: 'Senjaray', prs: 'سنجری' } },
+        ]
+      },
+      { 
+        id: 'AF2707', 
+        name: { en: 'Maiwand', prs: 'میوند' },
+        places: [
+          { id: 'AF2707001', name: { en: 'Maiwand Bazaar', prs: 'بازار میوند' } },
+          { id: 'AF2707002', name: { en: 'Khak-e-Chopan', prs: 'خاک چوپان' } },
+          { id: 'AF2707003', name: { en: 'Band-e-Timor', prs: 'بند تیمور' } },
+          { id: 'AF2707004', name: { en: 'Maiwand Historical Battlefield', prs: 'میدان جنگ تاریخی میوند' } },
+        ]
+      },
+      { 
+        id: 'AF2708', 
+        name: { en: 'Khakrez', prs: 'خاکریز' },
+        places: [
+          { id: 'AF2708001', name: { en: 'Shah Agha Shrine', prs: 'زیارت شاه آغا' } },
+          { id: 'AF2708002', name: { en: 'Khakrez Valley', prs: 'دره خاکریز' } },
+          { id: 'AF2708003', name: { en: 'Khakrez Bazaar', prs: 'بازار خاکریز' } },
+        ]
+      },
+      { 
+        id: 'AF2709', 
+        name: { en: 'Shah Wali Kot', prs: 'شاه ولی کوت' },
+        places: [
+          { id: 'AF2709001', name: { en: 'Dahla Dam', prs: 'بند دهله' } },
+          { id: 'AF2709002', name: { en: 'Shah Wali Kot Bazaar', prs: 'بازار شاه ولی کوت' } },
+          { id: 'AF2709003', name: { en: 'Arghandab River Valley', prs: 'دره رود ارغنداب' } },
+        ]
+      },
+      { 
+        id: 'AF2710', 
+        name: { en: 'Arghistan', prs: 'ارغستان' },
+        places: [
+          { id: 'AF2710001', name: { en: 'Arghistan Bazaar', prs: 'بازار ارغستان' } },
+          { id: 'AF2710002', name: { en: 'Arghistan Valley', prs: 'دره ارغستان' } },
+          { id: 'AF2710003', name: { en: 'Arghistan River', prs: 'رود ارغستان' } },
+        ]
+      },
+      { 
+        id: 'AF2711', 
+        name: { en: 'Maruf', prs: 'معروف' },
+        places: [
+          { id: 'AF2711001', name: { en: 'Maruf Bazaar', prs: 'بازار معروف' } },
+          { id: 'AF2711002', name: { en: 'Maruf Valley', prs: 'دره معروف' } },
+        ]
+      },
+      { 
+        id: 'AF2712', 
+        name: { en: 'Spin Boldak', prs: 'سپین بولدک' },
+        places: [
+          { id: 'AF2712001', name: { en: 'Wesh Bazaar', prs: 'بازار ویش' } },
+          { id: 'AF2712002', name: { en: 'Spin Boldak Bazaar', prs: 'بازار سپین بولدک' } },
+          { id: 'AF2712003', name: { en: 'Spin Boldak Border Crossing', prs: 'گذرگاه مرزی سپین بولدک' } },
+        ]
+      },
+      { 
+        id: 'AF2713', 
+        name: { en: 'Shorabak', prs: 'شورابک' },
+        places: [
+          { id: 'AF2713001', name: { en: 'Shorabak Bazaar', prs: 'بازار شورابک' } },
+          { id: 'AF2713002', name: { en: 'Shorabak Desert', prs: 'صحرای شورابک' } },
+        ]
+      },
+      { 
+        id: 'AF2714', 
+        name: { en: 'Reg', prs: 'ریگ' },
+        places: [
+          { id: 'AF2714001', name: { en: 'Registan Desert', prs: 'صحرای ریگستان' } },
+          { id: 'AF2714002', name: { en: 'Reg district center', prs: 'مرکز ولسوالی ریگ' } },
+        ]
+      },
+      { 
+        id: 'AF2715', 
+        name: { en: 'Ghorak', prs: 'غورک' },
+        places: [
+          { id: 'AF2715001', name: { en: 'Ghorak Bazaar', prs: 'بازار غورک' } },
+          { id: 'AF2715002', name: { en: 'Ghorak Valley', prs: 'دره غورک' } },
+        ]
+      },
+      { 
+        id: 'AF2716', 
+        name: { en: 'Nesh', prs: 'نیش' },
+        places: [
+          { id: 'AF2716001', name: { en: 'Nesh Bazaar', prs: 'بازار نیش' } },
+          { id: 'AF2716002', name: { en: 'Nesh Valley', prs: 'دره نیش' } },
+        ]
+      },
+      { 
+        id: 'AF2717', 
+        name: { en: 'Miyanishin', prs: 'میان نشین' },
+        places: [
+          { id: 'AF2717001', name: { en: 'Miyanishin Bazaar', prs: 'بازار میان نشین' } },
+          { id: 'AF2717002', name: { en: 'Miyanishin Valley', prs: 'دره میان نشین' } },
+        ]
+      },
     ],
   },
   {
