@@ -11,14 +11,214 @@ export const AFGHANISTAN_PROVINCES = [
   {
     id: 'AF01',
     name: { en: 'Kabul', prs: 'کابل' },
-    districtCount: 15,
+    districtCount: 22,
     geo: { lat: '34.555', lon: '69.335' },
     districts: [
-      { id: 'AF0101', name: { en: 'Kabul City', prs: 'شهر کابل' } },
-      { id: 'AF0102', name: { en: 'Deh Sabz', prs: 'ده سبز' } },
-      { id: 'AF0103', name: { en: 'Paghman', prs: 'پغمان' } },
-      { id: 'AF0104', name: { en: 'Shakar Dara', prs: 'شکر دره' } },
-      { id: 'AF0105', name: { en: 'Khak-e-Jabbar', prs: 'خاک جبار' } },
+      { 
+        id: 'AF0101', 
+        name: { en: 'District 1', prs: 'ناحیه ۱' },
+        places: [
+          { id: 'AF0101001', name: { en: 'Mandawi', prs: 'مندوی' } },
+          { id: 'AF0101002', name: { en: 'Chindawol', prs: 'چنداول' } },
+          { id: 'AF0101003', name: { en: 'Shor Bazaar', prs: 'شور بازار' } },
+          { id: 'AF0101004', name: { en: 'Maiwand Road', prs: 'جاده میوند' } },
+          { id: 'AF0101005', name: { en: 'Kharabat', prs: 'خرابات' } },
+          { id: 'AF0101006', name: { en: 'Rika Khana', prs: 'ریکه خانه' } },
+          { id: 'AF0101007', name: { en: 'Bagh-e-Qazi', prs: 'باغ قاضی' } },
+        ]
+      },
+      { 
+        id: 'AF0102', 
+        name: { en: 'District 2', prs: 'ناحیه ۲' },
+        places: [
+          { id: 'AF0102001', name: { en: 'Deh Afghanan', prs: 'ده افغانان' } },
+          { id: 'AF0102002', name: { en: 'Baharistan', prs: 'بهارستان' } },
+          { id: 'AF0102003', name: { en: 'Murad Khani', prs: 'مراد خانی' } },
+          { id: 'AF0102004', name: { en: 'Andarabi', prs: 'اندرابی' } },
+          { id: 'AF0102005', name: { en: 'Karte Ariana', prs: 'کارته آریانا' } },
+        ]
+      },
+      { 
+        id: 'AF0103', 
+        name: { en: 'District 3', prs: 'ناحیه ۳' },
+        places: [
+          { id: 'AF0103001', name: { en: 'Deh Mazang', prs: 'ده مزنگ' } },
+          { id: 'AF0103002', name: { en: 'Deh Bori', prs: 'ده بوری' } },
+          { id: 'AF0103003', name: { en: 'Kote Sangi', prs: 'کوته سنگی' } },
+        ]
+      },
+      { 
+        id: 'AF0104', 
+        name: { en: 'District 4', prs: 'ناحیه ۴' },
+        places: [
+          { id: 'AF0104001', name: { en: 'Shahr-e-Naw', prs: 'شهر نو' } },
+          { id: 'AF0104002', name: { en: 'Taimani', prs: 'تیمنی' } },
+          { id: 'AF0104003', name: { en: 'Shahrara', prs: 'شهر آرا' } },
+          { id: 'AF0104004', name: { en: 'Kolola Pushta', prs: 'کلوله پشته' } },
+          { id: 'AF0104005', name: { en: 'Karte Parwan', prs: 'کارته پروان' } },
+        ]
+      },
+      { 
+        id: 'AF0105', 
+        name: { en: 'District 5', prs: 'ناحیه ۵' },
+        places: [
+          { id: 'AF0105001', name: { en: 'Khushal Khan Mina', prs: 'خوشحال خان مینه' } },
+          { id: 'AF0105002', name: { en: 'Afshar', prs: 'افشار' } },
+          { id: 'AF0105003', name: { en: 'Fazel Beg', prs: 'فضل بیگ' } },
+          { id: 'AF0105004', name: { en: 'Kote Sangi', prs: 'کوته سنگی' } },
+          { id: 'AF0105005', name: { en: 'Silo', prs: 'سیلو' } },
+        ]
+      },
+      { 
+        id: 'AF0106', 
+        name: { en: 'District 6', prs: 'ناحیه ۶' },
+        places: [
+          { id: 'AF0106001', name: { en: 'Darul Aman', prs: 'دارالامان' } },
+          { id: 'AF0106002', name: { en: 'Karte Seh', prs: 'کارته سه' } },
+          { id: 'AF0106003', name: { en: 'Qala-e-Shada', prs: 'قلعه شاده' } },
+          { id: 'AF0106004', name: { en: 'Pol-e-Surkh', prs: 'پل سرخ' } },
+        ]
+      },
+      { 
+        id: 'AF0107', 
+        name: { en: 'District 7', prs: 'ناحیه ۷' },
+        places: [
+          { id: 'AF0107001', name: { en: 'Chihil Sutun', prs: 'چهل ستون' } },
+          { id: 'AF0107002', name: { en: 'Deh Dana', prs: 'ده دانه' } },
+          { id: 'AF0107003', name: { en: 'Guzargah', prs: 'گذرگاه' } },
+          { id: 'AF0107004', name: { en: 'Wasel Abad', prs: 'وصل آباد' } },
+        ]
+      },
+      { 
+        id: 'AF0108', 
+        name: { en: 'District 8', prs: 'ناحیه ۸' },
+        places: [
+          { id: 'AF0108001', name: { en: 'Karte Naw', prs: 'کارته نو' } },
+          { id: 'AF0108002', name: { en: 'Rahman Mina', prs: 'رحمان مینه' } },
+          { id: 'AF0108003', name: { en: 'Shah Shahid', prs: 'شاه شهید' } },
+          { id: 'AF0108004', name: { en: 'Qalacha', prs: 'قلعه چه' } },
+          { id: 'AF0108005', name: { en: 'Beni Hisar', prs: 'بنی حصار' } },
+        ]
+      },
+      { 
+        id: 'AF0109', 
+        name: { en: 'District 9', prs: 'ناحیه ۹' },
+        places: [
+          { id: 'AF0109001', name: { en: 'Second Macroyan', prs: 'مکروریان دوم' } },
+          { id: 'AF0109002', name: { en: 'Third Macroyan', prs: 'مکروریان سوم' } },
+          { id: 'AF0109003', name: { en: 'Fourth Macroyan', prs: 'مکروریان چهارم' } },
+          { id: 'AF0109004', name: { en: 'Yaka Tut', prs: 'یکه توت' } },
+        ]
+      },
+      { 
+        id: 'AF0110', 
+        name: { en: 'District 10', prs: 'ناحیه ۱۰' },
+        places: [
+          { id: 'AF0110001', name: { en: 'Wazir Akbar Khan', prs: 'وزیر اکبر خان' } },
+          { id: 'AF0110002', name: { en: 'Qala-e-Fathullah', prs: 'قلعه فتح الله' } },
+          { id: 'AF0110003', name: { en: 'Sherpur', prs: 'شیرپور' } },
+          { id: 'AF0110004', name: { en: 'Bibi Mahro', prs: 'بی بی مهرو' } },
+        ]
+      },
+      { 
+        id: 'AF0111', 
+        name: { en: 'District 11', prs: 'ناحیه ۱۱' },
+        places: [
+          { id: 'AF0111001', name: { en: 'Khair Khana', prs: 'خیر خانه' } },
+          { id: 'AF0111002', name: { en: 'Qala-e-Najara', prs: 'قلعه نجاره' } },
+          { id: 'AF0111003', name: { en: 'Hazara-e-Baghal', prs: 'هزاره بغل' } },
+        ]
+      },
+      { 
+        id: 'AF0112', 
+        name: { en: 'District 12', prs: 'ناحیه ۱۲' },
+        places: [
+          { id: 'AF0112001', name: { en: 'Ahmad Shah Baba Mina', prs: 'احمد شاه بابا مینه' } },
+          { id: 'AF0112002', name: { en: 'Arzan Qimat', prs: 'ارزان قیمت' } },
+          { id: 'AF0112003', name: { en: 'But Khak', prs: 'بت خاک' } },
+          { id: 'AF0112004', name: { en: 'Shina', prs: 'شینه' } },
+        ]
+      },
+      { 
+        id: 'AF0113', 
+        name: { en: 'District 13', prs: 'ناحیه ۱۳' },
+        places: [
+          { id: 'AF0113001', name: { en: 'Dasht-e-Barchi', prs: 'دشت برچی' } },
+          { id: 'AF0113002', name: { en: 'Bist Hazari', prs: 'بیست هزاری' } },
+          { id: 'AF0113003', name: { en: 'Omid-e-Sabz Township', prs: 'شهرک امید سبز' } },
+        ]
+      },
+      { 
+        id: 'AF0114', 
+        name: { en: 'District 14', prs: 'ناحیه ۱۴' },
+        places: [
+          { id: 'AF0114001', name: { en: 'Paghman', prs: 'پغمان' } },
+        ]
+      },
+      { 
+        id: 'AF0115', 
+        name: { en: 'District 15', prs: 'ناحیه ۱۵' },
+        places: [
+          { id: 'AF0115001', name: { en: 'Kabul Airport', prs: 'میدان هوایی کابل' } },
+          { id: 'AF0115002', name: { en: 'Qasaba', prs: 'قصبه' } },
+          { id: 'AF0115003', name: { en: 'Khwaja Rawash', prs: 'خواجه رواش' } },
+          { id: 'AF0115004', name: { en: 'Khwaja Bughra', prs: 'خواجه بغره' } },
+        ]
+      },
+      { 
+        id: 'AF0116', 
+        name: { en: 'District 16', prs: 'ناحیه ۱۶' },
+        places: [
+          { id: 'AF0116001', name: { en: 'First Macroyan', prs: 'مکروریان اول' } },
+          { id: 'AF0116002', name: { en: 'Qala-e-Zaman Khan', prs: 'قلعه زمان خان' } },
+          { id: 'AF0116003', name: { en: 'Cement Khana', prs: 'سمنت خانه' } },
+        ]
+      },
+      { 
+        id: 'AF0117', 
+        name: { en: 'District 17', prs: 'ناحیه ۱۷' },
+        places: [
+          { id: 'AF0117001', name: { en: 'Kotal-e-Khair Khana', prs: 'کوتل خیر خانه' } },
+          { id: 'AF0117002', name: { en: 'Shakardara', prs: 'شکر دره' } },
+        ]
+      },
+      { 
+        id: 'AF0118', 
+        name: { en: 'District 18', prs: 'ناحیه ۱۸' },
+        places: [
+          { id: 'AF0118001', name: { en: 'Deh Sabz', prs: 'ده سبز' } },
+          { id: 'AF0118002', name: { en: 'Tara Khel', prs: 'تره خیل' } },
+          { id: 'AF0118003', name: { en: 'Bakhtiaran', prs: 'بختیاران' } },
+        ]
+      },
+      { 
+        id: 'AF0119', 
+        name: { en: 'District 19', prs: 'ناحیه ۱۹' },
+        places: [
+          { id: 'AF0119001', name: { en: 'Pul-e-Charkhi', prs: 'پل چرخی' } },
+        ]
+      },
+      { 
+        id: 'AF0120', 
+        name: { en: 'District 20', prs: 'ناحیه ۲۰' },
+        places: [
+          { id: 'AF0120001', name: { en: 'Chahar Asyab', prs: 'چهار آسیاب' } },
+        ]
+      },
+      { 
+        id: 'AF0121', 
+        name: { en: 'District 21', prs: 'ناحیه ۲۱' },
+        places: [
+          { id: 'AF0121001', name: { en: 'Hud Khel', prs: 'هود خیل' } },
+        ]
+      },
+      { 
+        id: 'AF0122', 
+        name: { en: 'District 22', prs: 'ناحیه ۲۲' },
+        places: [
+          { id: 'AF0122001', name: { en: 'Shewaki', prs: 'شیوکی' } },
+        ]
+      },
     ],
   },
   {
