@@ -688,11 +688,197 @@ export const AFGHANISTAN_PROVINCES = [
     districtCount: 22,
     geo: { lat: '34.274', lon: '70.476' },
     districts: [
-      { id: 'AF0601', name: { en: 'Jalalabad', prs: 'جلال‌آباد' } },
-      { id: 'AF0602', name: { en: 'Behsud', prs: 'بهسود' } },
-      { id: 'AF0603', name: { en: 'Surkhrud', prs: 'سرخرود' } },
-      { id: 'AF0604', name: { en: 'Kama', prs: 'کامه' } },
-      { id: 'AF0605', name: { en: 'Rodat', prs: 'رودات' } },
+      { 
+        id: 'AF0601', 
+        name: { en: 'Jalalabad', prs: 'جلال‌آباد' },
+        places: [
+          { id: 'AF0601001', name: { en: 'Talashi Chowk', prs: 'چوک طلاشی' } },
+          { id: 'AF0601002', name: { en: 'Mukhaberat Chowk', prs: 'چوک مخابرات' } },
+          { id: 'AF0601003', name: { en: 'Pashtunistan Square', prs: 'میدان پشتونستان' } },
+          { id: 'AF0601004', name: { en: 'Eidgah', prs: 'عیدگاه' } },
+          { id: 'AF0601005', name: { en: 'Siraj-ul-Emarat', prs: 'سراج العماره' } },
+          { id: 'AF0601006', name: { en: 'Amir Shaheed Garden', prs: 'باغ امیر شهید' } },
+          { id: 'AF0601007', name: { en: 'Nangarhar University area', prs: 'منطقه پوهنتون ننگرهار' } },
+        ]
+      },
+      { 
+        id: 'AF0602', 
+        name: { en: 'Behsud', prs: 'بهسود' },
+        places: [
+          { id: 'AF0602001', name: { en: 'Behsud Bridge', prs: 'پل بهسود' } },
+          { id: 'AF0602002', name: { en: 'Qasimabad', prs: 'قاسم آباد' } },
+          { id: 'AF0602003', name: { en: 'Samarkhel', prs: 'سمرخیل' } },
+          { id: 'AF0602004', name: { en: 'Sheikh Misri', prs: 'شیخ مصری' } },
+        ]
+      },
+      { 
+        id: 'AF0603', 
+        name: { en: 'Surkh Rod', prs: 'سرخ رود' },
+        places: [
+          { id: 'AF0603001', name: { en: 'Sultanpur', prs: 'سلطان پور' } },
+          { id: 'AF0603002', name: { en: 'Fatehabad', prs: 'فتح آباد' } },
+          { id: 'AF0603003', name: { en: 'Surkh Rod Bazaar', prs: 'بازار سرخ رود' } },
+        ]
+      },
+      { 
+        id: 'AF0604', 
+        name: { en: 'Kama', prs: 'کامه' },
+        places: [
+          { id: 'AF0604001', name: { en: 'Kama Bazaar', prs: 'بازار کامه' } },
+          { id: 'AF0604002', name: { en: 'Sanger Saray', prs: 'سنگر سرای' } },
+          { id: 'AF0604003', name: { en: 'Kama Valley', prs: 'دره کامه' } },
+        ]
+      },
+      { 
+        id: 'AF0605', 
+        name: { en: 'Kuz Kunar (Khewa)', prs: 'کوز کنر (خیوه)' },
+        places: [
+          { id: 'AF0605001', name: { en: 'Khewa Bazaar', prs: 'بازار خیوه' } },
+          { id: 'AF0605002', name: { en: 'Khewa Valley', prs: 'دره خیوه' } },
+        ]
+      },
+      { 
+        id: 'AF0606', 
+        name: { en: 'Dara-e-Nur', prs: 'دره نور' },
+        places: [
+          { id: 'AF0606001', name: { en: 'Dara-e-Nur Valley', prs: 'دره نور' } },
+          { id: 'AF0606002', name: { en: 'Qala-e-Shahi', prs: 'قلعه شاهی' } },
+        ]
+      },
+      { 
+        id: 'AF0607', 
+        name: { en: 'Goshta', prs: 'گوشته' },
+        places: [
+          { id: 'AF0607001', name: { en: 'Goshta Bazaar', prs: 'بازار گوشته' } },
+          { id: 'AF0607002', name: { en: 'Goshta Valley', prs: 'دره گوشته' } },
+        ]
+      },
+      { 
+        id: 'AF0608', 
+        name: { en: 'Lal Pur', prs: 'لعل پور' },
+        places: [
+          { id: 'AF0608001', name: { en: 'Lal Pur Bazaar', prs: 'بازار لعل پور' } },
+          { id: 'AF0608002', name: { en: 'Kabul River Valley', prs: 'دره رود کابل' } },
+        ]
+      },
+      { 
+        id: 'AF0609', 
+        name: { en: 'Mohmand Dara', prs: 'مومند دره' },
+        places: [
+          { id: 'AF0609001', name: { en: 'Torkham', prs: 'تورخم' } },
+          { id: 'AF0609002', name: { en: 'Dakka', prs: 'دکه' } },
+          { id: 'AF0609003', name: { en: 'Hazar Naw', prs: 'هزار نو' } },
+          { id: 'AF0609004', name: { en: 'Torkham Bazaar', prs: 'بازار تورخم' } },
+        ]
+      },
+      { 
+        id: 'AF0610', 
+        name: { en: 'Bati Kot', prs: 'باتی کوت' },
+        places: [
+          { id: 'AF0610001', name: { en: 'Bati Kot Bazaar', prs: 'بازار باتی کوت' } },
+          { id: 'AF0610002', name: { en: 'Farm-e-Chahar', prs: 'فرم چهار' } },
+        ]
+      },
+      { 
+        id: 'AF0611', 
+        name: { en: 'Rodat', prs: 'رودات' },
+        places: [
+          { id: 'AF0611001', name: { en: 'Rodat Bazaar', prs: 'بازار رودات' } },
+          { id: 'AF0611002', name: { en: 'Hesarak Village', prs: 'قریه حصارک' } },
+        ]
+      },
+      { 
+        id: 'AF0612', 
+        name: { en: 'Chaparhar', prs: 'چپرهار' },
+        places: [
+          { id: 'AF0612001', name: { en: 'Chaparhar Bazaar', prs: 'بازار چپرهار' } },
+          { id: 'AF0612002', name: { en: 'Chaparhar Valley', prs: 'دره چپرهار' } },
+        ]
+      },
+      { 
+        id: 'AF0613', 
+        name: { en: 'Pachir Aw Agam', prs: 'پچیر و آگام' },
+        places: [
+          { id: 'AF0613001', name: { en: 'Tora Bora', prs: 'توره بوره' } },
+          { id: 'AF0613002', name: { en: 'Pachir Valley', prs: 'دره پچیر' } },
+          { id: 'AF0613003', name: { en: 'Agam Valley', prs: 'دره آگام' } },
+        ]
+      },
+      { 
+        id: 'AF0614', 
+        name: { en: 'Khogyani', prs: 'خوگیانی' },
+        places: [
+          { id: 'AF0614001', name: { en: 'Kaga Bazaar', prs: 'بازار کاګه' } },
+          { id: 'AF0614002', name: { en: 'Wazir', prs: 'وزیر' } },
+          { id: 'AF0614003', name: { en: 'Memla', prs: 'میمله' } },
+          { id: 'AF0614004', name: { en: 'Memla Gardens', prs: 'باغ‌های میمله' } },
+        ]
+      },
+      { 
+        id: 'AF0615', 
+        name: { en: 'Sherzad', prs: 'شیرزاد' },
+        places: [
+          { id: 'AF0615001', name: { en: 'Markikhel', prs: 'مرکی خیل' } },
+          { id: 'AF0615002', name: { en: 'Sherzad Valley', prs: 'دره شیرزاد' } },
+        ]
+      },
+      { 
+        id: 'AF0616', 
+        name: { en: 'Hesarak', prs: 'حصارک' },
+        places: [
+          { id: 'AF0616001', name: { en: 'Hesarak Bazaar', prs: 'بازار حصارک' } },
+          { id: 'AF0616002', name: { en: 'Hesarak Valley', prs: 'دره حصارک' } },
+        ]
+      },
+      { 
+        id: 'AF0617', 
+        name: { en: 'Shinwar', prs: 'شینوار' },
+        places: [
+          { id: 'AF0617001', name: { en: 'Ghani Khel Bazaar', prs: 'بازار غنی خیل' } },
+          { id: 'AF0617002', name: { en: 'Markoh', prs: 'مارکوه' } },
+        ]
+      },
+      { 
+        id: 'AF0618', 
+        name: { en: 'Achin', prs: 'اچین' },
+        places: [
+          { id: 'AF0618001', name: { en: 'Shadal Bazaar', prs: 'بازار شادل' } },
+          { id: 'AF0618002', name: { en: 'Mamand Valley', prs: 'دره ممند' } },
+          { id: 'AF0618003', name: { en: 'Pekha Valley', prs: 'دره پیخه' } },
+        ]
+      },
+      { 
+        id: 'AF0619', 
+        name: { en: 'Nazyan', prs: 'نازیان' },
+        places: [
+          { id: 'AF0619001', name: { en: 'Nazyan Valley', prs: 'دره نازیان' } },
+          { id: 'AF0619002', name: { en: 'Nazyan district center', prs: 'مرکز ولسوالی نازیان' } },
+        ]
+      },
+      { 
+        id: 'AF0620', 
+        name: { en: 'Dur Baba', prs: 'در بابا' },
+        places: [
+          { id: 'AF0620001', name: { en: 'Dur Baba Shrine', prs: 'زیارت در بابا' } },
+          { id: 'AF0620002', name: { en: 'Dur Baba district center', prs: 'مرکز ولسوالی در بابا' } },
+        ]
+      },
+      { 
+        id: 'AF0621', 
+        name: { en: 'Kot', prs: 'کوت' },
+        places: [
+          { id: 'AF0621001', name: { en: 'Kot Bazaar', prs: 'بازار کوت' } },
+          { id: 'AF0621002', name: { en: 'Seh Paye', prs: 'سه پایه' } },
+        ]
+      },
+      { 
+        id: 'AF0622', 
+        name: { en: 'Deh Bala (Haska Mina)', prs: 'ده بالا (هسکه مینه)' },
+        places: [
+          { id: 'AF0622001', name: { en: 'Haska Mina Bazaar', prs: 'بازار هسکه مینه' } },
+          { id: 'AF0622002', name: { en: 'Gorgoray', prs: 'ګرګوری' } },
+        ]
+      },
     ],
   },
   {
